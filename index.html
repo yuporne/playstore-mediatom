@@ -327,14 +327,15 @@ flash("Compte créé : " + name + (role === "moderator" ? " 🛡️ (modérateur
 function logout() { try { localStorage.removeItem(SESS_KEY); } catch (e) {} me = null; session.route = "store"; flash("Déconnecté."); renderAll(); }
 function isMod() { return !!(me && me.role === "moderator"); }
 async function uploadHostFile(file) {
-var sr = await fetch("https://api.gofile.io/servers");
+var sr, up;
+try { sr = await fetch("https://api.gofile.io/servers"); } catch (e) { throw new Error("Pas de connexion au service de fichiers. Vérifie ton internet et réessaie."); }
 if (!sr.ok) throw new Error("Service de fichiers indisponible. Vérifie ta connexion et réessaie.");
 var sj = await sr.json();
 var srv = sj && sj.data && sj.data.servers && sj.data.servers[0] && sj.data.servers[0].name;
 if (!srv) throw new Error("Service de fichiers indisponible. Réessaie dans un moment.");
 var fd = new FormData();
 fd.append("file", file);
-var up = await fetch("https://" + srv + ".gofile.io/contents/uploadfile", { method: "POST", body: fd });
+try { up = await fetch("https://" + srv + ".gofile.io/contents/uploadfile", { method: "POST", body: fd }); } catch (e) { throw new Error("Envoi impossible : vérifie ton internet (l’envoi d’un gros APK peut durer plusieurs minutes, laisse la page ouverte)."); }
 if (!up.ok) throw new Error("Envoi du fichier impossible (code " + up.status + "). Réessaie.");
 var uj = await up.json();
 if (!uj || uj.status !== "ok" || !uj.data || !uj.data.downloadPage) throw new Error("Envoi du fichier impossible. Réessaie.");
@@ -781,7 +782,7 @@ h += '<div class="card" style="margin-top:14px"><h2>➕ Publier une application<
 '<label>🖼️ Logo de l’application (optionnel)</label><input type="file" id="p-logo" accept="image/*" style="width:100%;margin:2px 0 8px">' +
 '<label>📸 Captures d’écran de l’app (max ' + SHOT_COUNT + ')</label><input type="file" id="p-shots" accept="image/*" multiple style="width:100%;margin:2px 0 8px">' +
 '<p class="muted" style="font-size:12px;margin-top:4px">APK max 2 Go (hébergé sur gofile.io) · logo et captures max ' + fmtSize(LOGO_MAX) + '</p>' +
-'<div class="row" style="margin-top:10px"><button class="btn" onclick="submitPublish()">Publier</button></div><p id="p-err" class="flash err" style="display:none;margin-top:8px"></p></div>';
+'<div class="row" style="margin-top:10px"><button class="btn" id="pub-btn" onclick="submitPublish()">Publier</button></div><p id="p-err" class="flash err" style="display:none;margin-top:8px"></p></div>';
 h += '<div class="card" style="margin-top:14px"><h2>📱 Applications publiées (' + apps.length + ')</h2>';
 if (!apps.length) h += '<p class="muted">Aucune application.</p>';
 apps.forEach(function (a) {
@@ -830,6 +831,8 @@ return h;
 }
 async function submitPublish() {
 var err = $("p-err"); err.style.display = "none";
+var btn = $("pub-btn");
+if (btn) { btn.disabled = true; btn.textContent = "⏳ Envoi en cours… (un gros APK peut prendre plusieurs minutes, laisse la page ouverte)"; }
 try {
 await publishApp({
 name: $("p-name").value.trim(), developer: $("p-dev").value.trim(), category: $("p-cat").value,
@@ -841,6 +844,7 @@ file: $("p-file").files[0], logo: $("p-logo").files[0], shots: $("p-shots").file
 session.formEmoji = "📦"; session.formColor = "#1a73e8";
 session.route = "store"; render();
 } catch (e) { err.textContent = e.message; err.style.display = "block"; }
+if (btn) { btn.disabled = false; btn.textContent = "Publier"; }
 }
 function fillEdit(id) {
 var a = findApp(id); if (!a) return;
@@ -868,13 +872,16 @@ $("edit-box").innerHTML = '<div style="border-top:1px solid #f1f3f4;margin-top:1
 '<label style="margin-top:6px">📦 Nouveau fichier APK (obligatoire) — jusqu’à 2 Go</label><input type="file" id="u-file" style="width:100%;margin:2px 0 8px">' +
 '<label>🖼️ Nouveau logo (optionnel)</label><input type="file" id="u-logo" accept="image/*" style="width:100%;margin:2px 0 8px">' +
 '<label style="margin-top:6px">Ajouter des captures d’écran (max ' + SHOT_COUNT + ' au total)</label><input type="file" id="u-shots" accept="image/*" multiple style="width:100%;margin:2px 0 8px">' +
-'<div class="row" style="margin-top:8px"><button class="btn" onclick="submitUpdate(\'' + id + '\')">Publier la mise à jour</button><button class="btn sec" onclick="$(\'edit-box\').innerHTML=\'\'">Annuler</button></div></div>';
+'<div class="row" style="margin-top:8px"><button class="btn" id="upd-btn" onclick="submitUpdate(\'' + id + '\')">Publier la mise à jour</button><button class="btn sec" onclick="$(\'edit-box\').innerHTML=\'\'">Annuler</button></div></div>';
 }
 async function submitUpdate(id) {
+var btn = $("upd-btn");
+if (btn) { btn.disabled = true; btn.textContent = "⏳ Envoi en cours…"; }
 try {
 await updateApp(id, $("u-ver").value.trim(), $("u-file").files[0], $("u-logo").files[0], $("u-shots").files);
 $("edit-box").innerHTML = ""; render();
 } catch (e) { flash(e.message, true); render(); }
+if (btn) { btn.disabled = false; btn.textContent = "Publier la mise à jour"; }
 }
 async function rmApp(id) {
 var a = findApp(id);
