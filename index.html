@@ -5,501 +5,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Play Store</title>
-  <h6>© mediatom.inc</h6>
-<style>
-:root { font-family: "Segoe UI", Roboto, system-ui, sans-serif; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #f8fafc; color: #202124; min-height: 100vh; }
-header { background: #fff; padding: 12px 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
-.logo { display: flex; align-items: center; gap: 9px; cursor: pointer; }
-.logo b { font-size: 18px; letter-spacing: -.2px; }
-#search { flex: 1; max-width: 420px; background: #f1f3f4; border: none; border-radius: 24px; padding: 10px 18px; font-size: 14px; color: #202124; outline: none; font-family: inherit; }
-#search:focus { background: #fff; box-shadow: 0 0 0 2px #1a73e8; }
-.btn { background: #01875f; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: background .15s; }
-.btn:hover { background: #016a4a; }
-.btn.sec:hover { background: #e4e7ea; }
-.btn.dan:hover { background: #b3261e; }
-main { max-width: 980px; margin: 0 auto; padding: 12px 18px 60px; }
-.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.chip { border: 1px solid #dadce0; background: #fff; color: #3c4043; border-radius: 18px; padding: 7px 15px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.chip.on { background: #e8f0fe; border-color: #e8f0fe; color: #1a73e8; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
-.appcard { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; cursor: pointer; transition: box-shadow .15s; }
-.appcard:hover { box-shadow: 0 3px 12px rgba(0,0,0,.12); }
-.appicon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
-.appicon.lg { width: 96px; height: 96px; font-size: 48px; border-radius: 22px; }
-.appname { font-weight: 600; font-size: 14.5px; margin-top: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.appdev { color: #5f6368; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.starrow { display: flex; align-items: center; gap: 5px; color: #5f6368; font-size: 12px; margin-top: 4px; }
-.avatar { border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
-input.t:focus, textarea.t:focus, select.t:focus { box-shadow: 0 0 0 2px #1a73e8; border-color: transparent; }
-.badge { background: #fef7e0; color: #b06000; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; }
-.badge.mod { background: #e6f4ea; color: #137333; }
-.banner { background: #fef7e0; border: 1px solid #fdd663; color: #994d00; padding: 11px 16px; border-radius: 12px; margin-bottom: 14px; font-size: 14px; display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
-.stat { text-align: center; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px 6px; }
-.stat b { font-size: 22px; display: block; }
-.stat span { font-size: 12px; color: #5f6368; }
-.maint { text-align: center; padding: 70px 20px; }
-.maint .big { font-size: 64px; }
-.star-btn { background: none; border: none; cursor: pointer; padding: 0 1px; line-height: 1; }
-.em-btn { width: 38px; height: 38px; border-radius: 10px; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #e5e7eb; background: #fff; cursor: pointer; }
-.em-btn.on { border-color: #01875f; background: #e6f4ea; transform: scale(1.08); }
-.col-btn { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid transparent; cursor: pointer; }
-.col-btn.on { border-color: #202124; transform: scale(1.12); }
-.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.cmt { display: flex; gap: 11px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid #f1f3f4; }
-h1 { font-size: 21px; }
-h2 { font-size: 17px; margin-bottom: 10px; }
-hr.sep { border: none; border-top: 1px solid #f1f3f4; margin: 14px 0; }
-.events { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 12px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.events::-webkit-scrollbar { display: none; }
-.ev { position: relative; flex: 0 0 auto; width: min(86vw, 540px); height: 180px; border-radius: 22px; overflow: hidden; scroll-snap-align: start; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
-.evimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.evno { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 46px; }
-.ev::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 42%, rgba(0,0,0,.72)); }
-.evbody { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 14px 16px; color: #fff; }
-.evbody b { font-size: 17px; }
-.evsub { font-size: 12.5px; opacity: .92; margin-top: 3px; }
-@media (max-width: 560px) {
-header { padding: 10px 12px; gap: 10px; }
-#search { max-width: none; }
-main { padding: 10px 12px 40px; }
-h1 { font-size: 18px; }
-.card { padding: 14px; border-radius: 14px; }
-.appicon.lg { width: 76px; height: 76px; font-size: 38px; border-radius: 18px; }
-.stat b { font-size: 18px; }
-}
-.flash { background: #e6f4ea; border: 1px solid #34a853; color: #137333; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; font-weight: 500; }
-.flash.err { background: #fce8e6; border-color: #d93025; color: #a50e0e; }
-.muted { color: #5f6368; }
-.btn.dan { background: #d93025; color: #fff; }
-.btn.sec { background: #fff; border: 1px solid #dadce0; color: #202124; }
-.btn.ghost { background: transparent; color: #01875f; padding: 8px 10px; }
-.btn.sm { padding: 5px 10px; font-size: 12.5px; border-radius: 18px; }
-.t { width: 100%; border: 1px solid #dadce0; border-radius: 10px; padding: 9px 11px; font-size: 14px; font-family: inherit; background: #fff; color: #202124; outline: none; }
-.card h2 { margin-bottom: 8px; }
-label { display: block; font-size: 12.5px; font-weight: 600; color: #5f6368; margin: 10px 0 4px; }
-</style>
-</head>
-<body>
-<header>
-<div class="logo" onclick="go('store')">
-<span id="logo-icon"><svg width="26" height="26" viewBox="0 0 24 24"><polygon points="1,1 1,12 9,12" fill="#00c3ff"/><polygon points="1,12 1,23 9,12" fill="#00ed64"/><polygon points="1,1 9,12 23,12" fill="#ffde00"/><polygon points="1,23 9,12 23,12" fill="#ff3a44"/></svg></span>
-<b>Play Store</b>
-</div>
-<input id="search" placeholder="Rechercher des applications et des jeux" oninput="filterGrid()" />
-<span id="userbox"></span>
-</header>
-<div id="setupbox"></div>
-<main id="root"></main>
-<script type="module">
-const CLOUD_URL = ""; /* optionnel : tu peux coller ici une URL de base pour la figer ; sinon le lien #blob la définit tout seul */
-const CLOUD_KEY = "psfb_cloud_url";
-const DB_MAX = 1000000; /* la base fait 1 Mo au total */
-const POLL_MS = 4000;   /* rafraîchissement automatique */
-const db = { cloud: true };
-let DB = { users: {}, apps: {}, events: {}, comments: {}, ratings: {}, settings: { main: { maintenance: false } } };
-let cloudUrl = null, cloudEtag = null, lastWrite = 0, writeChain = Promise.resolve();
-let listeners = [], lastSeen = {};
-async function ensureBackend() {
-var url = String(CLOUD_URL || "").trim();
-if (!url) { try { var hh = String(location.hash || "").replace(/^#/, ""); var hm = hh.match(/(?:blob=)?([0-9]{6,})/); if (hm) url = "https://jsonblob.com/api/jsonBlob/" + hm[1]; } catch (e) {} }
-if (!url) { try { url = localStorage.getItem(CLOUD_KEY) || ""; } catch (e) {} }
-if (url) {
-cloudUrl = url;
-try { var hm3 = url.match(/jsonBlob\/([0-9]+)/); if (hm3 && !String(location.hash || "").match(/[0-9]{6,}/)) history.replaceState(null, "", location.pathname + "#blob=" + hm3[1]); } catch (e) {}
-return;
-}
-var r = await fetch("https://jsonblob.com/api/jsonBlob", {
-method: "POST",
-headers: { "Content-Type": "application/json", "Accept": "application/json" },
-body: JSON.stringify({ users: {}, apps: {}, events: {}, comments: {}, ratings: {}, settings: { main: { maintenance: false } } })
-});
-if (!r.ok) throw new Error("Création de la base impossible (code " + r.status + "). Vérifie ta connexion et recharge la page.");
-var id = r.headers.get("X-jsonblob-id");
-if (!id) { var m = (r.headers.get("Location") || "").match(/jsonBlob\/([0-9]+)/); id = m ? m[1] : null; }
-if (!id) throw new Error("Réponse inattendue du service cloud. Recharge la page.");
-cloudUrl = "https://jsonblob.com/api/jsonBlob/" + id;
-try { localStorage.setItem(CLOUD_KEY, cloudUrl); } catch (e) {}
-try { history.replaceState(null, "", location.pathname + "#blob=" + id); } catch (e) {}
-session.setupLink = (function () { try { return location.origin + location.pathname + "#blob=" + id; } catch (e) { return "#blob=" + id; } })();
-}
-function normalizeDB(data) {
-if (!data || typeof data !== "object") data = {};
-["users", "apps", "events", "comments", "ratings"].forEach(function (c) { if (!data[c] || typeof data[c] !== "object") data[c] = {}; });
-if (!data.settings || typeof data.settings !== "object") data.settings = {};
-if (!data.settings.main || typeof data.settings.main !== "object") data.settings.main = {};
-return data;
-}
-async function cloudGet() {
-var h = { "Accept": "application/json" };
-if (cloudEtag) h["If-None-Match"] = cloudEtag;
-var r = await fetch(cloudUrl, { headers: h, cache: "no-store" });
-if (r.status === 304) return null;
-if (!r.ok) throw new Error("Lecture de la base impossible (code " + r.status + ").");
-cloudEtag = r.headers.get("ETag");
-return normalizeDB(await r.json());
-}
-async function cloudPut() {
-var body = JSON.stringify(DB);
-if (body.length > DB_MAX) throw new Error("Base trop pleine (1 Mo max) : supprime des applications ou des images, ou mets des fichiers plus légers.");
-var r = await fetch(cloudUrl, { method: "PUT", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: body });
-if (!r.ok) throw new Error("Enregistrement impossible (code " + r.status + "). Vérifie ta connexion.");
-var et = r.headers.get("ETag");
-if (et) cloudEtag = et;
-}
-function save(coll) {
-lastWrite = Date.now();
-if (!cloudUrl) { fireColl(coll); return Promise.resolve(); } /* sans internet : reste local (panneau) */
-var p = writeChain.then(function () { return cloudPut(); });
-writeChain = p.catch(function () {});
-return p.then(function () { fireColl(coll); });
-}
-function collSig(c) { try { return JSON.stringify(DB[c]); } catch (e) { return "?"; } }
-function fireColl(coll) {
-listeners.slice().forEach(function (l) { if (l.coll === coll) { try { fireOne(l); } catch (e) {} } });
-lastSeen[coll] = collSig(coll);
-}
-function fireAll() { listeners.slice().forEach(function (l) { fireColl(l.coll); }); }
-function fireOne(l) {
-if (l.id) {
-var d = (DB[l.coll] || {})[l.id] || null;
-l.cb({ exists: function () { return !!d; }, data: function () { return Object.assign({}, d); } });
-} else {
-var rs = rowsOf(l.coll, l.cons || []);
-l.cb({ forEach: function (f) { rs.forEach(function (r) { f({ id: r.id, data: function () { return r.data; } }); }); } });
-}
-}
-function startPolling() {
-if (!cloudUrl) return; /* sans internet : pas de synchronisation (panneau) */
-setInterval(function () {
-if (Date.now() - lastWrite < POLL_MS + 1500) return;
-cloudGet().then(function (fresh) {
-if (fresh == null) return; /* rien de changé (304) */
-DB = fresh;
-["users", "apps", "events", "comments", "ratings", "settings"].forEach(function (c) {
-var s = collSig(c);
-if (lastSeen[c] !== undefined && lastSeen[c] !== s) fireColl(c);
-lastSeen[c] = s;
-});
-}).catch(function () { cloudEtag = null; });
-}, POLL_MS);
-}
-function doc(d, coll, id) { return { coll: coll, id: id }; }
-function collection(d, coll) { return { coll: coll }; }
-function where(f, op, v) { return { type: "where", field: f, op: op, val: v }; }
-function orderBy(f, dir) { return { type: "orderBy", field: f, dir: dir || "asc" }; }
-function query(collRef) { var cs = [{ coll: collRef.coll }]; for (var i = 1; i < arguments.length; i++) cs.push(arguments[i]); return cs; }
-function rowsOf(coll, cons) {
-var out = [], src = DB[coll] || {};
-for (var id in src) out.push({ id: id, data: Object.assign({}, src[id]) });
-(cons || []).forEach(function (c) {
-if (c.type === "where") out = out.filter(function (r) { var v = r.data[c.field]; return c.op === "!=" ? v !== c.val : v === c.val; });
-});
-var ord = null;
-(cons || []).forEach(function (c) { if (c.type === "orderBy") ord = c; });
-if (ord) out.sort(function (a, b) {
-var x = a.data[ord.field], y = b.data[ord.field];
-if (x == null) x = 0; if (y == null) y = 0;
-if (x < y) return ord.dir === "desc" ? 1 : -1;
-if (x > y) return ord.dir === "desc" ? -1 : 1;
-return 0;
-});
-return out;
-}
-function getDoc(d) {
-var rec = (DB[d.coll] || {})[d.id] || null;
-return Promise.resolve({ exists: function () { return !!rec; }, data: function () { return Object.assign({}, rec); }, id: d.id });
-}
-function getDocs(q) {
-var coll = Array.isArray(q) ? q[0].coll : q.coll;
-var cons = Array.isArray(q) ? q.slice(1) : [];
-var rows = rowsOf(coll, cons);
-return Promise.resolve({
-size: rows.length, empty: rows.length === 0,
-forEach: function (f) { rows.forEach(function (r) { f({ id: r.id, data: function () { return r.data; } }); }); },
-docs: rows.map(function (r) { return { id: r.id, data: function () { return r.data; } }; })
-});
-}
-function setDoc(d, data, opts) {
-if (!DB[d.coll]) DB[d.coll] = {};
-DB[d.coll][d.id] = (opts && opts.merge) ? Object.assign({}, DB[d.coll][d.id], data) : data;
-return save(d.coll);
-}
-function updateDoc(d, patch) {
-if (!DB[d.coll]) DB[d.coll] = {};
-var cur = DB[d.coll][d.id] || {};
-for (var k in patch) { var v = patch[k]; if (v && typeof v === "object" && v.__inc) v = (cur[k] || 0) + v.__inc; cur[k] = v; }
-DB[d.coll][d.id] = cur;
-return save(d.coll);
-}
-function deleteDoc(d) { if (DB[d.coll]) delete DB[d.coll][d.id]; return save(d.coll); }
-function increment(n) { return { __inc: n || 1 }; }
-function onSnapshot(ref, cb) {
-var l = Array.isArray(ref) ? { coll: ref[0].coll, cons: ref.slice(1), id: null, cb: cb } : { coll: ref.coll, cons: [], id: ref.id, cb: cb };
-listeners.push(l);
-return function () { listeners = listeners.filter(function (x) { return x !== l; }); };
-}
-const MOD_CODE_HASH = "1rm6nt4.bhb9o8"; /* = hashPass("blond2026") — code modérateur : blond2026 */
-const OWNERS = [ { name: "Mrblond", password: "axelsuce98900@34.K" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
-const CATEGORIES = ["Jeux", "Outils", "Réseaux sociaux", "Productivité", "Photo & Vidéo", "Divertissement", "Éducation", "Autre"];
-const FILE_INLINE_MAX = 300 * 1024;  /* petits fichiers : stockés dans la base cloud (1 Mo au total) */
-const FILE_HOST_MAX = 2 * 1024 * 1024 * 1024; /* gros fichiers (APK) : jusqu’à 2 Go, hébergés sur gofile.io */
-const LOGO_MAX = 100 * 1024;
-const SHOT_MAX = 100 * 1024;
-const SHOT_COUNT = 4;
-const EVENT_IMG_MAX = 100 * 1024;
-const EMOJIS = ["📦", "🎮", "📱", "🎵", "📷", "🛠️", "💬", "🗺️", "🎨", "📈", "🏃", "🍕", "📚", "💡"];
-const COLORS = ["#34a853", "#0f9d58", "#1a73e8", "#4285f4", "#a142f4", "#d93025", "#f4b400", "#00897b", "#5f6368", "#e91e63"];
-const AV_COLORS = ["#1a73e8", "#d93025", "#188038", "#a142f4", "#e37400", "#00897b", "#3949ab", "#c5221f"];
-const SESS_KEY = "psfb_session";
-function $(id) { return document.getElementById(id); }
-function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
-function hashPass(s) {
-var h1 = 5381, h2 = 52711;
-for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); h1 = (h1 * 33) ^ c; h2 = (h2 * 31) ^ c; }
-return (h1 >>> 0).toString(36) + "." + (h2 >>> 0).toString(36);
-}
-function fmtSize(b) { if (b >= 1048576) return (b / 1048576).toFixed(1) + " Mo"; if (b >= 1024) return Math.round(b / 1024) + " Ko"; return b + " o"; }
-function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }
-function avatar(name, size) {
-var s = String(name || "?"), hsh = 0;
-for (var i = 0; i < s.length; i++) hsh = (hsh * 31 + s.charCodeAt(i)) >>> 0;
-var col = AV_COLORS[hsh % AV_COLORS.length];
-return '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + col + ';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:' + Math.round(size * 0.45) + 'px;flex-shrink:0">' + esc(s.trim().charAt(0).toUpperCase()) + "</div>";
-}
-function stars(n, size) { var h = ""; for (var i = 1; i <= 5; i++) h += '<span style="color:' + (i <= Math.round(n) ? "#f4b400" : "#dadce0") + ";font-size:" + (size || 14) + 'px">★</span>'; return h; }
-function readFileDataURL(f) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { rej(new Error("Lecture impossible")); }; r.readAsDataURL(f); }); }
-var session = { route: "store", appId: null, cat: "Toutes", flash: null, flashErr: false, authTab: "login", formEmoji: "📦", formColor: "#1a73e8", dl: null, editingComment: null, setupLine: null };
-var me = null;                 /* doc utilisateur connecté */
-var apps = [];                 /* cache temps réel */
-var events = [];               /* cache temps réel */
-var users = [];                /* panneau mod */
-var ratingsCache = {};         /* appId -> {userId: stars} */
-var commentsCache = {};        /* appId -> [comments] */
-var settings = { maintenance: false };
-var allComments = [];   /* panneau mod : tous les commentaires */
-var totalRatings = 0;    /* panneau mod : nombre total de notes */
-var unsub = [];
-function flash(msg, err) { session.flash = msg; session.flashErr = !!err; }
-async function loadMe() {
-var id = null; try { id = localStorage.getItem(SESS_KEY); } catch (e) {}
-if (!id) { me = null; return; }
-try { var s = await getDoc(doc(db, "users", id)); me = s.exists() ? Object.assign({ id: s.id }, s.data()) : null; }
-catch (e) { me = null; }
-}
-async function ensureOwners() {
-var snap = await getDocs(collection(db, "users"));
-var names = {}; snap.forEach(function (d) { names[String(d.data().nameLower || d.data().name).toLowerCase()] = true; });
-for (var i = 0; i < OWNERS.length; i++) {
-var o = OWNERS[i], k = o.name.toLowerCase();
-if (!names[k]) {
-var id = uid();
-await setDoc(doc(db, "users", id), { name: o.name, nameLower: k, pass: hashPass(o.password), role: "moderator", banned: false, createdAt: Date.now() });
-}
-}
-}
-async function doLogin(name, pass) {
-var q = await getDocs(query(collection(db, "users"), where("nameLower", "==", String(name).trim().toLowerCase())));
-if (q.empty) throw new Error("Compte introuvable.");
-var d = q.docs[0], u = Object.assign({ id: d.id }, d.data());
-if (u.pass !== hashPass(pass)) throw new Error("Mot de passe incorrect.");
-if (u.banned) throw new Error("Ce compte est banni 🚫");
-localStorage.setItem(SESS_KEY, u.id);
-me = u; flash("Connecté : " + u.name + " 👋");
-}
-async function doSignup(name, pass, code) {
-name = String(name || "").trim();
-if (!/^[a-zA-Z0-9_.-]{3,20}$/.test(name)) throw new Error("Pseudo invalide (3-20 caractères : lettres, chiffres, _ . -).");
-if (String(pass || "").length < 4) throw new Error("Mot de passe : au moins 4 caractères.");
-var q = await getDocs(query(collection(db, "users"), where("nameLower", "==", name.toLowerCase())));
-if (!q.empty) throw new Error("Ce pseudo ests + ").");
-cloudEtag = r.headers.get("ETag");
-return normalizeDB(await r.json());
-}
-async function cloudPut() {
-var body = JSON.stringify(DB);
-if (body.length > DB_MAX) throw new Error("Base trop pleine (1 Mo max) : supprime des applications ou des images, ou mets des fichiers plus légers.");
-var r = await fetch(cloudUrl, { method: "PUT", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: body });
-if (!r.ok) throw new Error("Enregistrement impossible (code " + r.status + "). Vérifie ta connexion.");
-var et = r.headers.get("ETag");
-if (et) cloudEtag = et;
-}
-function save(coll) {
-lastWrite = Date.now();
-if (!cloudUrl) { fireColl(coll); return Promise.resolve(); } /* sans internet : reste local (panneau) */
-var p = writeChain.then(function () { return cloudPut(); });
-writeChain = p.catch(function () {});
-return p.then(function () { fireColl(coll); });
-}
-function collSig(c) { try { return JSON.stringify(DB[c]); } catch (e) { return "?"; } }
-function fireColl(coll) {
-listeners.slice().forEach(function (l) { if (l.coll === coll) { try { fireOne(l); } catch (e) {} } });
-lastSeen[coll] = collSig(coll);
-}
-function fireAll() { listeners.slice().forEach(function (l) { fireColl(l.coll); }); }
-function fireOne(l) {
-if (l.id) {
-var d = (DB[l.coll] || {})[l.id] || null;
-l.cb({ exists: function () { return !!d; }, data: function () { return Object.assign({}, d); } });
-} else {
-var rs = rowsOf(l.coll, l.cons || []);
-l.cb({ forEach: function (f) { rs.forEach(function (r) { f({ id: r.id, data: function () { return r.data; } }); }); } });
-}
-}
-function startPolling() {
-if (!cloudUrl) return; /* sans internet : pas de synchronisation (panneau) */
-setInterval(function () {
-if (Date.now() - lastWrite < POLL_MS + 1500) return;
-cloudGet().then(function (fresh) {
-if (fresh == null) return; /* rien de changé (304) */
-DB = fresh;
-["users", "apps", "events", "comments", "ratings", "settings"].forEach(function (c) {
-var s = collSig(c);
-if (lastSeen[c] !== undefined && lastSeen[c] !== s) fireColl(c);
-lastSeen[c] = s;
-});
-}).catch(function () { cloudEtag = null; });
-}, POLL_MS);
-}
-function doc(d, coll, id) { return { coll: coll, id: id }; }
-function collection(d, coll) { return { coll: coll }; }
-function where(f, op, v) { return { type: "where", field: f, op: op, val: v }; }
-function orderBy(f, dir) { return { type: "orderBy", field: f, dir: dir || "asc" }; }
-function query(collRef) { var cs = [{ coll: collRef.coll }]; for (var i = 1; i < arguments.length; i++) cs.push(arguments[i]); return cs; }
-function rowsOf(coll, cons) {
-var out = [], src = DB[coll] || {};
-for (var id in src) out.push({ id: id, data: Object.assign({}, src[id]) });
-(cons || []).forEach(function (c) {
-if (c.type === "where") out = out.filter(function (r) { var v = r.data[c.field]; return c.op === "!=" ? v !== c.val : v === c.val; });
-});
-var ord = null;
-(cons || []).forEach(function (c) { if (c.type === "orderBy") ord = c; });
-if (ord) out.sort(function (a, b) {
-var x = a.data[ord.field], y = b.data[ord.field];
-if (x == null) x = 0; if (y == null) y = 0;
-if (x < y) return ord.dir === "desc" ? 1 : -1;
-if (x > y) return ord.dir === "desc" ? -1 : 1;
-return 0;
-});
-return out;
-}
-function getDoc(d) {
-var rec = (DB[d.coll] || {})[d.id] || null;
-return Promise.resolve({ exists: function () { return !!rec; }, data: function () { return Object.assign({}, rec); }, id: d.id });
-}
-function getDocs(q) {
-var coll = Array.isArray(q) ? q[0].coll : q.coll;
-var cons = Array.isArray(q) ? q.slice(1) : [];
-var rows = rowsOf(coll, cons);
-return Promise.resolve({
-size: rows.length, empty: rows.length === 0,
-forEach: function (f) { rows.forEach(function (r) { f({ id: r.id, data: function () { return r.data; } }); }); },
-docs: rows.map(function (r) { return { id: r.id, data: function () { return r.data; } }; })
-});
-}
-function setDoc(d, data, opts) {
-if (!DB[d.coll]) DB[d.coll] = {};
-DB[d.coll][d.id] = (opts && opts.merge) ? Object.assign({}, DB[d.coll][d.id], data) : data;
-return save(d.coll);
-}
-function updateDoc(d, patch) {
-if (!DB[d.coll]) DB[d.coll] = {};
-var cur = DB[d.coll][d.id] || {};
-for (var k in patch) { var v = patch[k]; if (v && typeof v === "object" && v.__inc) v = (cur[k] || 0) + v.__inc; cur[k] = v; }
-DB[d.coll][d.id] = cur;
-return save(d.coll);
-}
-function deleteDoc(d) { if (DB[d.coll]) delete DB[d.coll][d.id]; return save(d.coll); }
-function increment(n) { return { __inc: n || 1 }; }
-function onSnapshot(ref, cb) {
-var l = Array.isArray(ref) ? { coll: ref[0].coll, cons: ref.slice(1), id: null, cb: cb } : { coll: ref.coll, cons: [], id: ref.id, cb: cb };
-listeners.push(l);
-return function () { listeners = listeners.filter(function (x) { return x !== l; }); };
-}
-const MOD_CODE_HASH = "1rm6nt4.bhb9o8"; /* = hashPass("blond2026") — code modérateur : blond2026 */
-const OWNERS = [ { name: "Mr blond", password: "axelsuce98900@34.K" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
-const CATEGORIES = ["Jeux", "Outils", "Réseaux sociaux", "Productivité", "Photo & Vidéo", "Divertissement", "Éducation", "Autre"];
-const FILE_INLINE_MAX = 300 * 1024;  /* petits fichiers : stockés dans la base cloud (1 Mo au total) */
-const FILE_HOST_MAX = 2 * 1024 * 1024 * 1024; /* gros fichiers (APK) : jusqu’à 2 Go, hébergés sur gofile.io */
-const LOGO_MAX = 100 * 1024;
-const SHOT_MAX = 100 * 1024;
-const SHOT_COUNT = 4;
-const EVENT_IMG_MAX = 100 * 1024;
-const EMOJIS = ["📦", "🎮", "📱", "🎵", "📷", "🛠️", "💬", "🗺️", "🎨", "📈", "🏃", "🍕", "📚", "💡"];
-const COLORS = ["#34a853", "#0f9d58", "#1a73e8", "#4285f4", "#a142f4", "#d93025", "#f4b400", "#00897b", "#5f6368", "#e91e63"];
-const AV_COLORS = ["#1a73e8", "#d93025", "#188038", "#a142f4", "#e37400", "#00897b", "#3949ab", "#c5221f"];
-const SESS_KEY = "psfb_session";
-function $(id) { return document.getElementById(id); }
-function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
-function hashPass(s) {
-var h1 = 5381, h2 = 52711;
-for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); h1 = (h1 * 33) ^ c; h2 = (h2 * 31) ^ c; }
-return (h1 >>> 0).toString(36) + "." + (h2 >>> 0).toString(36);
-}
-function fmtSize(b) { if (b >= 1048576) return (b / 1048576).toFixed(1) + " Mo"; if (b >= 1024) return Math.round(b / 1024) + " Ko"; return b + " o"; }
-function fmtDate(ts) { try { return new Date(ts).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }
-function avatar(name, size) {
-var s = String(name || "?"), hsh = 0;
-for (var i = 0; i < s.length; i++) hsh = (hsh * 31 + s.charCodeAt(i)) >>> 0;
-var col = AV_COLORS[hsh % AV_COLORS.length];
-return '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + col + ';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:' + Math.round(size * 0.45) + 'px;flex-shrink:0">' + esc(s.trim().charAt(0).toUpperCase()) + "</div>";
-}
-function stars(n, size) { var h = ""; for (var i = 1; i <= 5; i++) h += '<span style="color:' + (i <= Math.round(n) ? "#f4b400" : "#dadce0") + ";font-size:" + (size || 14) + 'px">★</span>'; return h; }
-function readFileDataURL(f) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { rej(new Error("Lecture impossible")); }; r.readAsDataURL(f); }); }
-var session = { route: "store", appId: null, cat: "Toutes", flash: null, flashErr: false, authTab: "login", formEmoji: "📦", formColor: "#1a73e8", dl: null, editingComment: null, setupLine: null };
-var me = null;                 /* doc utilisateur connecté */
-var apps = [];                 /* cache temps réel */
-var events = [];               /* cache temps réel */
-var users = [];                /* panneau mod */
-var ratingsCache = {};         /* appId -> {userId: stars} */
-var commentsCache = {};        /* appId -> [comments] */
-var settings = { maintenance: false };
-var allComments = [];   /* panneau mod : tous les commentaires */
-var totalRatings = 0;    /* panneau mod : nombre total de notes */
-var unsub = [];
-function flash(msg, err) { session.flash = msg; session.flashErr = !!err; }
-async function loadMe() {
-var id = null; try { id = localStorage.getItem(SESS_KEY); } catch (e) {}
-if (!id) { me = null; return; }
-try { var s = await getDoc(doc(db, "users", id)); me = s.exists() ? Object.assign({ id: s.id }, s.data()) : null; }
-catch (e) { me = null; }
-}
-async function ensureOwners() {
-var snap = await getDocs(collection(db, "users"));
-var names = {}; snap.forEach(function (d) { names[String(d.data().nameLower || d.data().name).toLowerCase()] = true; });
-for (var i = 0; i < OWNERS.length; i++) {
-var o = OWNERS[i], k = o.name.toLowerCase();
-if (!names[k]) {
-var id = uid();
-await setDoc(doc(db, "users", id), { name: o.name, nameLower: k, pass: hashPass(o.password), role: "moderator", banned: false, createdAt: Date.now() });
-}
-}
-}
-async function doLogin(name, pass) {
-var q = await getDocs(query(collection(db, "users"), where("nameLower", "==", String(name).trim().toLowerCase())));
-if (q.empty) throw new Error("Compte introuvable.");
-var d = q.docs[0], u = Object.assign({ id: d.id }, d.data());
-if (u.pass !== hashPass(pass)) throw new Error("Mot de passe incorrect.");
-if (u.banned) throw new Error("Ce compte est banni 🚫");
-localStorage.setItem(SESS_KEY, u.id);
-me = u; flash("Connecté : " + u.name + " 👋");
-}
-async function doSignup(name, pass, code) {
-name = String(name || "").trim();
-if (!/^[a-zA-Z0-9_.-]{3,20}$/.test(name)) throw new Error("Pseudo invalide (3-20 caractères : lettres, chiffres, _ . -).");
-if (String(pass || "").length < 4) throw new Error("Mot de passe : au moins 4 caractères.");
-var q = await getDocs(query(collection(db, "users"), where("nameLower", "==", name.toLowerCase())));
-if (!q.empty) throw new Error("Ce pseudo est<!doctype html>
-<!-- Play Store cloud — code complet prêt à publier -->
-<html lang="fr">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Play Store</title>
 <style>
 :root { font-family: "Segoe UI", Roboto, system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -745,7 +250,7 @@ const SHOT_MAX = 100 * 1024;
 const SHOT_COUNT = 4;
 const EVENT_IMG_MAX = 100 * 1024;
 const EMOJIS = ["📦", "🎮", "📱", "🎵", "📷", "🛠️", "💬", "🗺️", "🎨", "📈", "🏃", "🍕", "📚", "💡"];
-const COLORS = ["#34a853", "#0f9d58", "#1a73e8", "#4285f4", "#a142f4", "#d93025", "#f4b400", "#00897b", "#666", "#e91e63"];
+const COLORS = ["#34a853", "#0f9d58", "#1a73e8", "#4285f4", "#a142f4", "#d93025", "#f4b400", "#00897b", "#5f6368", "#e91e63"];
 const AV_COLORS = ["#1a73e8", "#d93025", "#188038", "#a142f4", "#e37400", "#00897b", "#3949ab", "#c5221f"];
 const SESS_KEY = "psfb_session";
 function $(id) { return document.getElementById(id); }
@@ -809,7 +314,667 @@ name = String(name || "").trim();
 if (!/^[a-zA-Z0-9_.-]{3,20}$/.test(name)) throw new Error("Pseudo invalide (3-20 caractères : lettres, chiffres, _ . -).");
 if (String(pass || "").length < 4) throw new Error("Mot de passe : au moins 4 caractères.");
 var q = await getDocs(query(collection(db, "users"), where("nameLower", "==", name.toLowerCase())));
-if (!q.empty) throw new Error("Ce pseudo est
-
-
-                              
+if (!q.empty) throw new Error("Ce pseudo est déjà pris.");
+var role = "user";
+var c = String(code || "").replace(/[\s]+/g, "");
+if (c && hashPass(c) === MOD_CODE_HASH) role = "moderator";
+var id = uid();
+await setDoc(doc(db, "users", id), { name: name, nameLower: name.toLowerCase(), pass: hashPass(pass), role: role, banned: false, createdAt: Date.now() });
+localStorage.setItem(SESS_KEY, id);
+me = { id: id, name: name, role: role, banned: false };
+flash("Compte créé : " + name + (role === "moderator" ? " 🛡️ (modérateur)" : "") + " 🎉");
+}
+function logout() { try { localStorage.removeItem(SESS_KEY); } catch (e) {} me = null; session.route = "store"; flash("Déconnecté."); renderAll(); }
+function isMod() { return !!(me && me.role === "moderator"); }
+async function uploadHostFile(file) {
+var sr = await fetch("https://api.gofile.io/servers");
+if (!sr.ok) throw new Error("Service de fichiers indisponible. Vérifie ta connexion et réessaie.");
+var sj = await sr.json();
+var srv = sj && sj.data && sj.data.servers && sj.data.servers[0] && sj.data.servers[0].name;
+if (!srv) throw new Error("Service de fichiers indisponible. Réessaie dans un moment.");
+var fd = new FormData();
+fd.append("file", file);
+var up = await fetch("https://" + srv + ".gofile.io/contents/uploadfile", { method: "POST", body: fd });
+if (!up.ok) throw new Error("Envoi du fichier impossible (code " + up.status + "). Réessaie.");
+var uj = await up.json();
+if (!uj || uj.status !== "ok" || !uj.data || !uj.data.downloadPage) throw new Error("Envoi du fichier impossible. Réessaie.");
+return uj.data.downloadPage;
+}
+async function publishApp(f) {
+var file = f.file;
+if (!file) throw new Error("Choisis le fichier de l’application (APK).");
+if (file.size > FILE_HOST_MAX) throw new Error("Fichier trop gros (max 2 Go).");
+var data = null, furl = null;
+if (file.size <= FILE_INLINE_MAX) data = await readFileDataURL(file);
+else furl = await uploadHostFile(file);
+var logo = f.logo ? await readFileDataURL(f.logo) : null;
+if (f.logo && f.logo.size > LOGO_MAX) throw new Error("Logo trop gros (max " + fmtSize(LOGO_MAX) + ").");
+var shots = [];
+if (f.shots && f.shots.length) {
+for (var si = 0; si < f.shots.length && shots.length < SHOT_COUNT; si++) {
+if (f.shots[si].size > SHOT_MAX) throw new Error("Capture d’écran trop grosse (max " + fmtSize(SHOT_MAX) + ").");
+shots.push(await readFileDataURL(f.shots[si]));
+}
+}
+var id = uid();
+await setDoc(doc(db, "apps", id), {
+name: f.name, developer: f.developer, category: f.category, description: f.description,
+emoji: f.emoji || "📦", color: f.color || "#1a73e8", version: f.version || "1.0",
+fileData: data, fileUrl: furl, fileName: file.name, fileSize: file.size, downloads: 0,
+logo: logo, shots: shots, createdAt: Date.now(), updatedAt: Date.now()
+});
+flash("Application publiée : " + f.name + " 🎉");
+}
+async function editApp(id, f) {
+await updateDoc(doc(db, "apps", id), { name: f.name, developer: f.developer, category: f.category, description: f.description, emoji: f.emoji, color: f.color, version: f.version, updatedAt: Date.now() });
+flash("Application modifiée ✏️");
+}
+async function updateApp(id, version, file, logoFile, shotFiles) {
+if (!file) throw new Error("Choisis le nouveau fichier.");
+if (file.size > FILE_HOST_MAX) throw new Error("Fichier trop gros (max 2 Go).");
+var data = null, furl = null;
+if (file.size <= FILE_INLINE_MAX) data = await readFileDataURL(file);
+else furl = await uploadHostFile(file);
+var patch = { version: version || "1.0", fileData: data, fileUrl: furl, fileName: file.name, fileSize: file.size, updatedAt: Date.now() };
+if (logoFile) {
+if (logoFile.size > LOGO_MAX) throw new Error("Logo trop gros (max " + fmtSize(LOGO_MAX) + ").");
+patch.logo = await readFileDataURL(logoFile);
+}
+if (shotFiles && shotFiles.length) {
+var arr = (findApp(id) && findApp(id).shots) ? findApp(id).shots.slice() : [];
+for (var si = 0; si < shotFiles.length && arr.length < SHOT_COUNT; si++) {
+if (shotFiles[si].size > SHOT_MAX) throw new Error("Capture d’écran trop grosse (max " + fmtSize(SHOT_MAX) + ").");
+arr.push(await readFileDataURL(shotFiles[si]));
+}
+patch.shots = arr;
+}
+await updateDoc(doc(db, "apps", id), patch);
+flash("Mise à jour publiée 🔄");
+}
+async function deleteApp(id) {
+await deleteDoc(doc(db, "apps", id));
+var cs = await getDocs(query(collection(db, "comments"), where("appId", "==", id)));
+for (var i = 0; i < cs.docs.length; i++) await deleteDoc(doc(db, "comments", cs.docs[i].id));
+var rs = await getDocs(query(collection(db, "ratings"), where("appId", "==", id)));
+for (var j = 0; j < rs.docs.length; j++) await deleteDoc(doc(db, "ratings", rs.docs[j].id));
+flash("Application supprimée 🗑️");
+}
+async function delShot(id, idx) {
+var a = findApp(id); if (!a || !a.shots) return;
+var arr = a.shots.slice(); arr.splice(idx, 1);
+await updateDoc(doc(db, "apps", id), { shots: arr, updatedAt: Date.now() });
+flash("Capture supprimée 🗑️");
+render();
+}
+function downloadApp(a) {
+if (!me) { goModLogin(); flash("🔒 Connecte-toi ou crée un compte pour télécharger.", true); return; }
+if (!a || (session.dl && session.dl.appId === a.id)) return;
+session.dl = { appId: a.id, pct: 0 };
+render();
+var iv = setInterval(function () {
+if (!session.dl || session.dl.appId !== a.id) { clearInterval(iv); return; }
+session.dl.pct = Math.min(100, session.dl.pct + 4 + Math.round(Math.random() * 9));
+if (session.dl.pct >= 100) {
+clearInterval(iv);
+session.dl = null;
+if (a.fileUrl) {
+try {
+window.open(a.fileUrl, "_blank");
+updateDoc(doc(db, "apps", a.id), { downloads: increment(1) }).catch(function () {});
+flash("Page de téléchargement ouverte : appuie sur le gros bouton ⬇️ Download.");
+} catch (e) { flash("Ouverture du téléchargement impossible.", true); }
+} else {
+try {
+var bin = atob(String(a.fileData || "").split(",")[1] || "");
+var bytes = new Uint8Array(bin.length);
+for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+var blob = new Blob([bytes]);
+var url = URL.createObjectURL(blob);
+var el = document.createElement("a");
+el.href = url; el.download = a.fileName || "application";
+document.body.appendChild(el); el.click(); el.remove();
+setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+updateDoc(doc(db, "apps", a.id), { downloads: increment(1) }).catch(function () {});
+flash("Téléchargement lancé : " + (a.fileName || "fichier") + " ⬇️");
+} catch (e) { flash("Téléchargement impossible.", true); }
+}
+}
+render();
+}, 120);
+}
+async function addEvent(title, subtitle, emoji, color, file) {
+if (!title || title.length < 2) throw new Error("Le titre est requis.");
+var image = null;
+if (file) {
+if (file.size > EVENT_IMG_MAX) throw new Error("Image trop grosse (max " + fmtSize(EVENT_IMG_MAX) + " — limite de la base cloud).");
+image = await readFileDataURL(file);
+}
+await setDoc(doc(db, "events", uid()), { title: title, subtitle: subtitle || "", emoji: emoji || "🎉", color: color || "#1a73e8", image: image, createdAt: Date.now() });
+flash("Événement créé ✨");
+}
+async function delEvent(id) { await deleteDoc(doc(db, "events", id)); flash("Événement supprimé"); }
+async function addComment(appId, text, parentId) {
+if (!me) throw new Error("Connecte-toi pour commenter.");
+text = String(text || "").trim();
+if (!text) throw new Error("Commentaire vide.");
+await setDoc(doc(db, "comments", uid()), { appId: appId, userId: me.id, username: me.name, role: me.role, text: text.slice(0, 500), parentId: parentId || null, createdAt: Date.now() });
+}
+async function delComment(id) { await deleteDoc(doc(db, "comments", id)); flash("Commentaire supprimé"); }
+async function rateApp(appId, n) {
+if (!me) throw new Error("Connecte-toi pour noter.");
+await setDoc(doc(db, "ratings", appId + "_" + me.id), { appId: appId, userId: me.id, stars: n });
+flash("Note enregistrée : " + n + "★");
+}
+async function setRole(uid2) {
+var u = users.find(function (x) { return x.id === uid2; });
+if (!u) return;
+await updateDoc(doc(db, "users", uid2), { role: u.role === "moderator" ? "user" : "moderator" });
+flash("Rôle de " + u.name + " modifié");
+}
+async function setBanned(uid2) {
+var u = users.find(function (x) { return x.id === uid2; });
+if (!u) return;
+await updateDoc(doc(db, "users", uid2), { banned: !u.banned });
+flash(u.banned ? "Compte débanni ✅" : "Compte banni 🚫 " + u.name);
+}
+async function setMaintenance(on) {
+await setDoc(doc(db, "settings", "main"), { maintenance: !!on }, { merge: true });
+flash(on ? "🚧 Maintenance activée" : "✅ Store rouvert");
+}
+function subscribeAll() {
+unsub.forEach(function (f) { try { f(); } catch (e) {} });
+unsub = [];
+unsub.push(onSnapshot(query(collection(db, "apps"), orderBy("createdAt", "desc")), function (s) {
+apps = []; s.forEach(function (d) { apps.push(Object.assign({ id: d.id }, d.data())); });
+if (session.route === "store") render();
+}));
+unsub.push(onSnapshot(query(collection(db, "events"), orderBy("createdAt", "desc")), function (s) {
+events = []; s.forEach(function (d) { events.push(Object.assign({ id: d.id }, d.data())); });
+if (session.route === "store") render();
+}));
+unsub.push(onSnapshot(doc(db, "settings", "main"), function (s) {
+settings = s.exists() ? s.data() : { maintenance: false };
+render();
+}));
+}
+async function loadModData() {
+var us = await getDocs(query(collection(db, "users"), orderBy("createdAt", "asc")));
+users = []; us.forEach(function (d) { users.push(Object.assign({ id: d.id }, d.data())); });
+var cs = await getDocs(query(collection(db, "comments"), orderBy("createdAt", "desc")));
+allComments = []; cs.forEach(function (d) { allComments.push(Object.assign({ id: d.id }, d.data())); });
+var rs = await getDocs(collection(db, "ratings"));
+totalRatings = rs.size;
+}
+function goModLogin() { session.authTab = "login"; go("auth"); }
+function go(route, appId) {
+session.route = route; session.appId = appId || null; session.flash = null;
+if (route === "mod") { loadModData().then(function () { render(); }).catch(function () { render(); }); }
+else render();
+}
+function render() {
+applyLogo();
+var u = me;
+var ub = $("userbox");
+ub.innerHTML = u
+? '<span class="row" style="gap:8px">' + (u.role === "moderator" ? '<button class="btn sec sm" onclick="go(\'mod\')">🛡️ Espace modérateur</button>' : "") +
+'<b style="font-size:14px">' + esc(u.name) + "</b>" +
+'<button class="btn sec sm" onclick="logout()">Déconnexion</button></span>'
+: '<button class="btn" onclick="goModLogin()">🛡️ Se connecter / S\'inscrire</button>';
+var root = $("root");
+var h = "";
+if (session.flash) { h += '<div class="flash' + (session.flashErr ? " err" : "") + '">' + esc(session.flash) + "</div>"; session.flash = null; }
+if (settings.maintenance && (!u || u.role !== "moderator") && session.route !== "auth") {
+h += '<div class="card" style="text-align:center;padding:40px"><div style="font-size:44px">🚧</div><h2>Store en maintenance</h2><p class="muted">De retour bientôt !</p></div>';
+} else if (session.route === "auth") h += authHtml();
+else if (session.route === "app") h += appHtml(findApp(session.appId));
+else if (session.route === "mod" && isMod()) h += modHtml();
+else h += storeHtml();
+root.innerHTML = h;
+if (session.route === "app" && session.appId && currentAppId !== session.appId) loadAppExtras(session.appId);
+window.scrollTo(0, 0);
+}
+function renderAll() { subscribeAll(); fireAll(); render(); }
+function findApp(id) { return apps.find(function (a) { return String(a.id) === String(id); }) || null; }
+function storeHtml() {
+var h = "";
+if (events.length) {
+h += '<div class="events">';
+events.forEach(function (e) {
+h += '<div class="ev" style="background:' + (e.color || "#1a73e8") + '">' +
+(e.image ? '<img class="evimg" src="' + e.image + '" alt="">' : '<div class="evno">' + (e.emoji || "🎉") + "</div>") +
+'<div class="evbody"><b>' + esc(e.title) + "</b>" +
+(e.subtitle ? '<div class="evsub">' + esc(e.subtitle) + "</div>" : "") + "</div></div>";
+});
+h += "</div>";
+}
+var chips = ["Toutes"].concat(CATEGORIES);
+h += '<div class="chips" id="chips">';
+chips.forEach(function (c) {
+h += '<button class="chip' + (session.cat === c ? " on" : "") + '" onclick="setCat(\'' + c.replace(/'/g, "\\'") + '\')">' + esc(c) + "</button>";
+});
+h += "</div>";
+h += '<div class="grid" id="appgrid">' + gridHtml() + "</div>";
+h += '<div class="card" style="text-align:center;margin-top:16px"><button class="btn sec" onclick="goModLogin()">🛡️ Connexion modérateur</button><p class="muted" style="font-size:12px;margin-top:8px">Espace des propriétaires du store : Mr blond et Souris</p></div>';
+return h;
+}
+function setCat(c) { session.cat = c; render(); }
+function filterGrid() {
+var q = ($("search").value || "").toLowerCase();
+var grid = $("appgrid");
+if (!grid) return;
+var list = visibleApps().filter(function (a) {
+return !q || (a.name + " " + a.developer).toLowerCase().indexOf(q) >= 0;
+});
+grid.innerHTML = list.length ? list.map(appCardHtml).join("") : '<div class="card" style="grid-column:1/-1;text-align:center;padding:30px"><div style="font-size:40px">🔍</div><p class="muted">Aucune application trouvée.</p></div>';
+}
+function visibleApps() {
+return apps.filter(function (a) { return session.cat === "Toutes" || a.category === session.cat; });
+}
+function gridHtml() {
+var list = visibleApps();
+if (!list.length) return '<div class="card" style="grid-column:1/-1;text-align:center;padding:30px"><div style="font-size:40px">📱</div><h2>Bienvenue sur le Play Store 👋</h2><p class="muted">Aucune application pour le moment. Un modérateur peut en publier une.</p></div>';
+return list.map(appCardHtml).join("");
+}
+function appCardHtml(a) {
+var avg = appAvg(a.id), cnt = appCount(a.id);
+return '<button class="appcard" onclick="go(\'app\',\'' + a.id + '\')">' +
+(a.logo ? '<img class="appicon" src="' + a.logo + '" alt="">' : '<div class="appicon" style="background:' + (a.color || "#1a73e8") + '">' + esc(a.emoji || "📦") + "</div>") +
+'<div style="min-width:0;flex:1"><b style="font-size:14.5px">' + esc(a.name) + "</b>" +
+'<div class="muted" style="font-size:12px">' + esc(a.developer) + " · " + esc(a.category) + "</div>" +
+'<div style="font-size:12px;margin-top:3px">' + stars(avg, 12) + ' <span class="muted">' + (cnt ? Number(avg).toFixed(1) + " (" + cnt + ")" : "pas encore de note") + " · " + (a.downloads || 0) + " téléch.</span></div></div>" +
+'<span class="muted" style="font-size:12px">v' + esc(a.version) + "</span></button>";
+}
+function appAvg(appId) { var r = ratingsCache[appId] || {}, n = 0, s = 0; for (var k in r) { s += r[k]; n++; } return n ? s / n : 0; }
+function appCount(appId) { var r = ratingsCache[appId] || {}, n = 0; for (var k in r) n++; return n; }
+function appHtml(a) {
+if (!a) return '<div class="card">Application introuvable.</div>';
+var avg = appAvg(a.id), cnt = appCount(a.id);
+var my = me && ratingsCache[a.id] ? (ratingsCache[a.id][me.id] || 0) : 0;
+var list = commentsCache[a.id] || [];
+var myCmt = null;
+if (me) { for (var i = 0; i < list.length; i++) if (!list[i].parentId && list[i].userId === me.id) { myCmt = list[i]; break; } }
+var h = '<button class="btn ghost" onclick="go(\'store\')">← Retour</button>';
+h += '<div class="card"><div class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap">' +
+(a.logo ? '<img class="appicon lg" src="' + a.logo + '" alt="" style="object-fit:cover">' : '<div class="appicon lg" style="background:' + (a.color || "#1a73e8") + '22;border:1px solid ' + (a.color || "#1a73e8") + '55">' + esc(a.emoji || "📦") + "</div>") +
+'<div style="flex:1;min-width:200px"><h1 style="margin:0">' + esc(a.name) + '</h1>' +
+'<p style="color:#1a73e8;font-size:13.5px;font-weight:600;margin:3px 0">' + esc(a.developer) + ' <span class="badge">' + esc(a.category) + '</span></p>' +
+'<div style="margin-top:4px">' + stars(avg, 15) + ' ' + (cnt ? Number(avg).toFixed(1) + " · " + cnt + " note" + (cnt > 1 ? "s" : "") : "Pas encore de note") + '</div>' +
+'<p class="muted" style="font-size:12.5px;margin-top:4px">Contenu classé · Version ' + esc(a.version) + '</p></div></div>' +
+'<div class="row" style="justify-content:center;margin-top:14px">' +
+(session.dl && session.dl.appId === a.id
+? '<button class="btn" style="min-width:200px;background:#016a4a">⬇️ Téléchargement… ' + session.dl.pct + '%<div style="background:rgba(255,255,255,.3);height:5px;border-radius:3px;margin-top:6px"><div style="background:#fff;height:5px;border-radius:3px;transition:width .15s;width:' + session.dl.pct + '%"></div></div></button>'
+: (me ? '<button class="btn" style="min-width:200px" onclick="downloadApp(findApp(\'' + a.id + '\'))">⬇ Installer</button>' : '<button class="btn" style="min-width:200px" onclick="go(\'auth\')">🔒 Se connecter pour installer</button>')) +
+(isMod() ? '<button class="btn sec" onclick="go(\'mod\');fillUpdate(\'' + a.id + '\')">🔄 Mettre à jour</button>' +
+'<button class="btn dan" onclick="rmApp(\'' + a.id + '\')">🗑️ Supprimer</button>' : "") +
+'</div></div>';
+h += '<div class="card"><div class="row" style="justify-content:space-around;text-align:center;flex-wrap:wrap">' +
+'<div><b style="font-size:16px">' + (a.downloads || 0) + '</b><div class="muted" style="font-size:12px">Téléchargements</div></div>' +
+'<div><b style="font-size:16px">' + (cnt ? Number(avg).toFixed(1) + "/5" : "—") + '</b><div class="muted" style="font-size:12px">Note</div></div>' +
+'<div><b style="font-size:16px">' + (a.fileSize ? fmtSize(a.fileSize) : "—") + '</b><div class="muted" style="font-size:12px">Taille</div></div>' +
+'<div><b style="font-size:16px">' + (a.createdAt ? fmtDate(a.createdAt) : "—") + '</b><div class="muted" style="font-size:12px">Publiée le</div></div>' +
+'</div></div>';
+h += '<div class="card"><h2>À propos de cette application</h2><p style="font-size:14.5px;line-height:1.6;white-space:pre-wrap">' + esc(a.description || "Pas de description.") + '</p></div>';
+if (a.shots && a.shots.length) {
+h += '<div class="card"><h2>Captures d’écran</h2><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">' +
+a.shots.map(function (s, si2) { return '<div style="position:relative;flex:none">' +
+'<img src="' + s + '" alt="Capture ' + (si2 + 1) + '" style="height:300px;border-radius:12px;background:#eee;display:block">' +
+(isMod() ? '<button class="btn dan sm" style="position:absolute;top:6px;right:6px;padding:2px 8px" onclick="delShot(\'' + a.id + '\',' + si2 + ')">🗑️</button>' : "") +
+"</div>"; }).join("") + '</div><p class="muted" style="font-size:12px;margin-top:4px">Fais glisser les images ←→</p></div>';
+}
+if (!me) h += '<div class="card" style="text-align:center"><button class="btn sec" onclick="goModLogin()">🛡️ Se connecter / S\'inscrire</button><p class="muted" style="font-size:12px;margin-top:8px">Connecte-toi pour noter, commenter et télécharger cette application.</p></div>';
+h += '<div class="card"><h2>Notes et avis</h2><div class="row" style="gap:24px;flex-wrap:wrap">' +
+'<div style="text-align:center"><div style="font-size:34px;font-weight:700">' + (cnt ? Number(avg).toFixed(1) : "—") + '</div>' +
+stars(avg, 14) + '<div class="muted" style="font-size:12px;margin-top:2px">' + cnt + " note" + (cnt > 1 ? "s" : "") + '</div></div>' +
+'<div style="flex:1;min-width:170px"><div style="font-size:13.5px;font-weight:600;margin-bottom:4px">' +
+(me ? (my ? "Ta note — clique pour la modifier" : "Note cette application") : "Connecte-toi pour noter") + '</div>' +
+'<div class="row" id="stars">';
+for (var n = 1; n <= 5; n++) h += '<button style="border:none;background:none;cursor:pointer;font-size:26px;color:' + (n <= my ? "#f4b400" : "#dadce0") + '" onclick="rateCurrent(' + n + ')">★</button>';
+h += '</div></div></div></div>';
+h += '<div class="card"><h2>Commentaires (' + list.filter(function (c) { return !c.parentId; }).length + ')</h2>' +
+(me ? '<div class="row" style="margin-bottom:8px"><input class="t" id="cmt-text" maxlength="500" placeholder="' + (myCmt ? "Modifie ton avis…" : "Écris un commentaire…") + '" style="flex:1"><button class="btn" onclick="sendComment()">' + (myCmt ? "Modifier" : "Publier") + '</button></div>' +
+(myCmt ? '<p class="muted" style="font-size:12px;margin:-2px 0 6px">Un seul avis par compte et par application : ton nouvel envoi remplacera ton ancien avis.</p>' : "")
+: '<p class="muted" style="font-size:14px;margin-bottom:6px">🔒 Connecte-toi pour laisser un commentaire.</p>') +
+'<div id="cmtlist"></div></div>';
+return h;
+}
+var currentAppId = null;
+function dlCurrent() { var a = findApp(session.appId); if (a) downloadApp(a); }
+async function rateCurrent(n) { try { await rateApp(session.appId, n); } catch (e) { flash(e.message, true); render(); } }
+async function sendComment() {
+var t = ($("cmt-text").value || "").trim();
+if (!t) { flash("Commentaire vide.", true); render(); return; }
+try {
+var list = commentsCache[session.appId] || [];
+var mine = null;
+for (var i = 0; i < list.length; i++) if (!list[i].parentId && list[i].userId === (me && me.id)) { mine = list[i]; break; }
+if (mine) await updateDoc(doc(db, "comments", mine.id), { text: t.slice(0, 500), role: me.role, createdAt: Date.now() });
+else await setDoc(doc(db, "comments", uid()), { appId: session.appId, userId: me.id, username: me.name, role: me.role, text: t.slice(0, 500), parentId: null, createdAt: Date.now() });
+$("cmt-text").value = "";
+flash(mine ? "Avis modifié ✔" : "Commentaire publié 💬");
+loadAppExtras(session.appId);
+} catch (e) { flash(e.message, true); render(); }
+}
+async function loadAppExtras(appId) {
+currentAppId = appId;
+var rs = await getDocs(query(collection(db, "ratings"), where("appId", "==", appId)));
+var m = {}; rs.forEach(function (d) { m[d.data().userId] = d.data().stars; });
+ratingsCache[appId] = m;
+var cs = await getDocs(query(collection(db, "comments"), where("appId", "==", appId), orderBy("createdAt", "desc")));
+var list = []; cs.forEach(function (d) { list.push(Object.assign({ id: d.id }, d.data())); });
+commentsCache[appId] = list;
+renderComments(appId);
+if (session.route === "store" || session.route === "app") render();
+}
+function renderComments(appId) {
+var el = $("cmtlist");
+if (!el) return;
+var list = commentsCache[appId] || [];
+var tops = list.filter(function (c) { return !c.parentId; });
+var h = "";
+if (!tops.length) h = '<p class="muted" style="font-size:13.5px">Aucun commentaire pour le moment.</p>';
+tops.forEach(function (c) {
+h += cmtHtml(c, list, 0);
+});
+el.innerHTML = h;
+}
+function cmtHtml(c, list, depth) {
+var myStar = (ratingsCache[session.appId] || {})[c.userId] || 0;
+var h = '<div class="cmt" style="' + (depth ? "margin-left:" + (depth * 24) + "px" : "") + '">' +
+avatar(c.username || "?", 32) +
+'<div style="flex:1;min-width:0"><div style="font-size:13px"><b>' + esc(c.username || "?") + '</b>' +
+(c.role === "moderator" ? ' <span class="badge mod">MOD</span>' : "") +
+(myStar ? ' <span style="color:#f4b400;font-size:12px">' + new Array(myStar + 1).join("★") + "</span>" : "") +
+' <span class="muted" style="font-size:11.5px">' + fmtDate(c.createdAt) + "</span></div>" +
+(session.editingComment === c.id
+? '<div class="row" style="margin-top:6px"><input class="t" id="ec-text" value="' + esc(c.text) + '" maxlength="500" style="flex:1"><button class="btn sm" onclick="saveCommentEdit(\'' + c.id + '\')">✔ Enregistrer</button><button class="btn sec sm" onclick="cancelEdit()">Annuler</button></div>'
+: '<p style="font-size:13.5px;margin-top:2px;white-space:pre-wrap">' + esc(c.text) + "</p>") +
+'<div class="row" style="margin-top:4px">' +
+(me && !depth ? '<button class="btn ghost sm" onclick="replyTo(\'' + c.id + '\')">💬 Répondre</button>' : "") +
+(me && !depth && me.id === c.userId ? '<button class="btn ghost sm" onclick="startEditComment(\'' + c.id + '\')">✏️ Modifier</button>' : "") +
+((me && (isMod() || me.id === c.userId)) ? '<button class="btn dan sm" onclick="delCmt(\'' + c.id + '\')">🗑️</button>' : "") +
+'</div><div id="rep-' + c.id + '"></div></div></div>';
+list.filter(function (r) { return r.parentId === c.id; }).forEach(function (r) { h += cmtHtml(r, list, depth + 1); });
+return h;
+}
+var replyTarget = null;
+function replyTo(id) {
+replyTarget = id;
+var box = $("rep-" + id);
+if (box) box.innerHTML = '<div class="row" style="margin-top:6px"><input class="t" id="rep-text" maxlength="500" placeholder="Ta réponse…" style="flex:1"><button class="btn sm" onclick="sendReply()">OK</button></div>';
+}
+async function sendReply() {
+var t = $("rep-text").value;
+try { await addComment(session.appId, t, replyTarget); flash("Réponse publiée 💬"); loadAppExtras(session.appId); }
+catch (e) { flash(e.message, true); render(); }
+}
+async function delCmt(id) {
+if (!confirm("Supprimer ce commentaire ?")) return;
+try { await delComment(id); flash("Commentaire supprimé"); loadAppExtras(session.appId); }
+catch (e) { flash(e.message, true); render(); }
+}
+function startEditComment(cid) { session.editingComment = cid; render(); }
+function cancelEdit() { session.editingComment = null; render(); }
+async function saveCommentEdit(cid) {
+var t = ($("ec-text").value || "").trim();
+if (!t) { flash("Commentaire vide.", true); return; }
+try {
+await updateDoc(doc(db, "comments", cid), { text: t.slice(0, 500) });
+session.editingComment = null;
+flash("Avis modifié ✔");
+loadAppExtras(session.appId);
+} catch (e) { flash(e.message, true); render(); }
+}
+function authHtml() {
+return '<div style="max-width:420px;margin:20px auto"><div class="card">' +
+'<div class="row" style="margin-bottom:8px"><button class="btn ' + (session.authTab === "login" ? "" : "sec") + '" style="flex:1" onclick="session.authTab=\'login\';render()">Connexion</button>' +
+'<button class="btn ' + (session.authTab === "signup" ? "" : "sec") + '" style="flex:1" onclick="session.authTab=\'signup\';render()">Inscription</button></div>' +
+(session.authTab === "login"
+? '<h2 style="margin:0 0 4px">Connexion</h2><p class="muted" style="font-size:12.5px;margin:0 0 10px">Déjà inscrit ? C\'est ici. Les modérateurs (Mr blond, Souris) se connectent avec leur pseudo et leur mot de passe.</p>' +
+'<label>Pseudo</label><input class="t" id="a-name" autocomplete="username" />' +
+'<label>Mot de passe</label><input class="t" id="a-pass" type="password" autocomplete="current-password" />' +
+'<div class="row" style="margin-top:14px"><button class="btn" style="flex:1" onclick="submitAuth()">Se connecter</button></div>'
+: '<h2 style="margin:0 0 4px">Inscription</h2><p class="muted" style="font-size:12.5px;margin:0 0 10px">Nouveau ? Crée ton compte. Le code modérateur est réservé à Mr blond et Souris — laisse le champ vide sinon.</p>' +
+'<label>Pseudo</label><input class="t" id="a-name" autocomplete="username" />' +
+'<label>Mot de passe</label><input class="t" id="a-pass" type="password" autocomplete="new-password" />' +
+'<label>Code modérateur (optionnel — réservé aux modérateurs)</label><input class="t" id="a-code" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" />' +
+'<div class="row" style="margin-top:14px"><button class="btn" style="flex:1" onclick="submitAuth()">Créer mon compte</button></div>') +
+'<p id="a-err" class="flash err" style="display:none;margin-top:10px"></p>' +
+'</div></div>';
+}
+async function submitAuth() {
+var err = $("a-err");
+err.style.display = "none";
+try {
+if (session.authTab === "login") await doLogin($("a-name").value, $("a-pass").value);
+else await doSignup($("a-name").value, $("a-pass").value, $("a-code") ? $("a-code").value : "");
+session.route = "store"; render();
+} catch (e) {
+err.textContent = e.message; err.style.display = "block";
+}
+}
+function modHtml() {
+var totalDl = 0;
+for (var i = 0; i < apps.length; i++) totalDl += apps[i].downloads || 0;
+var h = '<h1 style="margin:6px 0 12px">🛡️ Espace modérateur</h1>';
+h += '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:16px">' +
+'<div class="stat"><b>' + apps.length + '</b><span>Applications</span></div>' +
+'<div class="stat"><b>' + totalDl + '</b><span>Téléchargements</span></div>' +
+'<div class="stat"><b>' + users.length + '</b><span>Membres</span></div>' +
+'<div class="stat"><b>' + totalRatings + '</b><span>Notes</span></div></div>';
+h += '<div class="card"><h2>🎨 Logo du store</h2>' +
+'<div class="row" style="gap:12px;align-items:center">' +
+'<div style="width:52px;height:52px;border:1px solid #e5e7eb;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden">' +
+(settings.logo ? '<img src="' + settings.logo + '" style="max-width:44px;max-height:44px" alt="Logo">' : '<svg width="26" height="26" viewBox="0 0 24 24"><polygon points="1,1 1,12 9,12" fill="#00c3ff"/><polygon points="1,12 1,23 9,12" fill="#00ed64"/><polygon points="1,1 9,12 23,12" fill="#ffde00"/><polygon points="1,23 9,12 23,12" fill="#ff3a44"/></svg>') +
+'</div><div style="flex:1;min-width:170px"><div class="muted" style="font-size:13px">' + (settings.logo ? "Ton logo personnalisé est actif ✔" : "Logo par défaut du Play Store.") + '</div>' +
+'<input class="t" type="file" id="logo-file" accept="image/*" style="margin-top:8px" /></div></div>' +
+'<div class="row" style="margin-top:12px"><button class="btn sm" onclick="saveLogo()">Enregistrer le logo</button>' +
+'<button class="btn sec sm" onclick="exportLogo()">⬇️ Exporter</button>' +
+(settings.logo ? '<button class="btn dan sm" onclick="removeLogo()">Retirer</button>' : "") + '</div></div>';
+h += '<div class="card" style="margin-top:14px"><h2>➕ Publier une application</h2>' +
+'<div class="row"><input class="t" id="p-name" placeholder="Nom" style="flex:1;min-width:140px"><input class="t" id="p-dev" placeholder="Développeur" style="flex:1;min-width:140px"></div>' +
+'<div class="row" style="margin-top:8px"><select class="t" id="p-cat" style="flex:1">' + CATEGORIES.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("") + '</select>' +
+'<input class="t" id="p-ver" placeholder="Version (1.0)" style="width:110px"></div>' +
+'<label>Icône</label><div style="margin:2px 0 8px">' + EMOJIS.map(function (em) { return '<button class="em-btn' + (session.formEmoji === em ? " on" : "") + '" type="button" onclick="pickEmoji(\'' + em + '\',this)">' + em + '</button> '; }).join("") + '</div>' +
+'<label>Couleur</label><div style="margin:2px 0 8px">' + COLORS.map(function (c) { return '<button class="col-btn' + (session.formColor === c ? " on" : "") + '" type="button" style="background:' + c + '" onclick="pickColor(\'' + c + '\',this)"></button> '; }).join("") + '</div>' +
+'<label>Description</label><textarea class="t" id="p-desc" maxlength="1000" rows="3"></textarea>' +
+'<label style="margin-top:6px">📦 Fichier de l’application (APK) — jusqu’à 2 Go</label><input type="file" id="p-file" style="width:100%;margin:2px 0 8px">' +
+'<label>🖼️ Logo de l’application (optionnel)</label><input type="file" id="p-logo" accept="image/*" style="width:100%;margin:2px 0 8px">' +
+'<label>📸 Captures d’écran de l’app (max ' + SHOT_COUNT + ')</label><input type="file" id="p-shots" accept="image/*" multiple style="width:100%;margin:2px 0 8px">' +
+'<p class="muted" style="font-size:12px;margin-top:4px">APK max 2 Go (hébergé sur gofile.io) · logo et captures max ' + fmtSize(LOGO_MAX) + '</p>' +
+'<div class="row" style="margin-top:10px"><button class="btn" onclick="submitPublish()">Publier</button></div><p id="p-err" class="flash err" style="display:none;margin-top:8px"></p></div>';
+h += '<div class="card" style="margin-top:14px"><h2>📱 Applications publiées (' + apps.length + ')</h2>';
+if (!apps.length) h += '<p class="muted">Aucune application.</p>';
+apps.forEach(function (a) {
+h += '<div class="cmt" style="align-items:center">' +
+(a.logo ? '<img src="' + a.logo + '" style="width:44px;height:44px;border-radius:10px;object-fit:cover">' : '<div style="width:44px;height:44px;border-radius:10px;background:' + (a.color || "#1a73e8") + ';display:flex;align-items:center;justify-content:center;font-size:20px">' + esc(a.emoji || "📦") + '</div>') +
+'<div style="flex:1;min-width:0"><b style="font-size:14px">' + esc(a.name) + '</b> <span class="muted" style="font-size:12px">v' + esc(a.version) + " · " + (a.downloads || 0) + " téléch.</span></div>" +
+'<button class="btn sec sm" onclick="fillEdit(\'' + a.id + '\')">✏️ Modifier</button>' +
+'<button class="btn sec sm" onclick="fillUpdate(\'' + a.id + '\')">🔄 MAJ</button>' +
+'<button class="btn dan sm" onclick="rmApp(\'' + a.id + '\')">🗑️</button></div>';
+});
+h += '<div id="edit-box"></div></div>';
+h += '<div class="card" style="margin-top:14px"><h2>💬 Commentaires (' + allComments.length + ')</h2>';
+if (!allComments.length) h += '<p class="muted">Aucun commentaire sur le store.</p>';
+allComments.forEach(function (c) {
+var ca = findApp(c.appId);
+h += '<div class="cmt">' + avatar(c.username || "?", 36) +
+'<div style="flex:1;min-width:0"><span style="font-weight:600;font-size:13.5px">' + esc(c.username || "?") + '</span>' +
+' <span class="muted" style="font-size:12px">sur « ' + esc(ca ? ca.name : "?") + ' » · ' + fmtDate(c.createdAt) + '</span>' +
+'<p style="font-size:14px;margin-top:2px;overflow-wrap:break-word">' + esc(c.text) + '</p></div>' +
+'<div class="row" style="gap:6px"><button class="btn sec sm" onclick="go(\'app\',\'' + c.appId + '\')">Voir l\'app</button>' +
+'<button class="btn dan sm" onclick="delCommentGlobal(\'' + c.id + '\')">🗑️</button></div></div>';
+});
+h += '</div>';
+h += '<div class="card" style="margin-top:14px"><h2>✨ Événements du store</h2>' +
+'<div class="row"><input class="t" id="ev-title" placeholder="Titre de l\'événement" style="flex:1;min-width:150px"><input class="t" id="ev-sub" placeholder="Sous-titre (optionnel)" style="flex:1;min-width:150px"></div>' +
+'<div class="row" style="margin-top:8px"><input class="t" id="ev-emoji" value="🎉" style="width:64px"><input type="color" id="ev-color" value="#1a73e8" style="width:52px;height:38px;border:1px solid #e5e7eb;border-radius:10px;background:#fff"><input type="file" id="ev-file" accept="image/*" style="flex:1;min-width:150px"><button class="btn" onclick="submitEvent()">Créer</button></div>' +
+'<p class="muted" style="font-size:12px;margin-top:4px">Image max ' + fmtSize(EVENT_IMG_MAX) + ' · affichés en carrousel sur l\'accueil</p>';
+events.forEach(function (e) {
+h += '<div class="cmt" style="align-items:center">' +
+(e.image ? '<img src="' + e.image + '" style="width:44px;height:44px;border-radius:10px;object-fit:cover">' : '<div style="width:44px;height:44px;border-radius:10px;background:' + (e.color || "#1a73e8") + ';display:flex;align-items:center;justify-content:center;font-size:20px">' + esc(e.emoji || "🎉") + "</div>") +
+'<div style="flex:1"><b style="font-size:14px">' + esc(e.title) + "</b>" + (e.subtitle ? '<div class="muted" style="font-size:12px">' + esc(e.subtitle) + "</div>" : "") + "</div>" +
+'<button class="btn dan sm" onclick="rmEvent(\'' + e.id + '\')">Supprimer</button></div>';
+});
+h += '</div>';
+h += '<div class="card" style="margin-top:14px"><h2>👥 Membres (' + users.length + ')</h2>';
+users.forEach(function (u) {
+h += '<div class="cmt" style="align-items:center">' + avatar(u.name, 36) +
+'<div style="flex:1"><b style="font-size:14px">' + esc(u.name) + "</b> " +
+'<span class="muted" style="font-size:12px">' + (u.role === "moderator" ? "🛡️ modérateur" : "membre") + (u.banned ? ' · <b style="color:#d93025">🚫 banni</b>' : "") + (u.createdAt ? " · inscrit le " + fmtDate(u.createdAt) : "") + "</span></div>" +
+(u.id !== (me && me.id) ? '<button class="btn sec sm" onclick="toggleRole(\'' + u.id + '\')">' + (u.role === "moderator" ? "Retirer mod" : "Rendre mod") + '</button>' +
+'<button class="btn ' + (u.banned ? "sec" : "dan") + ' sm" onclick="banUser(\'' + u.id + '\')">' + (u.banned ? "Débannir" : "Bannir") + "</button>" : '<span class="muted" style="font-size:12px">toi 👋</span>') + "</div>";
+});
+h += '</div>';
+h += '<div class="card" style="margin-top:14px"><h2>⚙️ Store</h2><div class="row"><button class="btn ' + (settings.maintenance ? "dan" : "sec") + '" onclick="maintenanceToggle()">' + (settings.maintenance ? "🚧 Désactiver la maintenance" : "🚧 Activer la maintenance") + '</button></div></div>';
+return h;
+}
+async function submitPublish() {
+var err = $("p-err"); err.style.display = "none";
+try {
+await publishApp({
+name: $("p-name").value.trim(), developer: $("p-dev").value.trim(), category: $("p-cat").value,
+description: $("p-desc").value.trim(), version: $("p-ver").value.trim(),
+emoji: session.formEmoji, color: session.formColor,
+file: $("p-file").files[0], logo: $("p-logo").files[0], shots: $("p-shots").files
+});
+["p-name", "p-dev", "p-desc", "p-ver"].forEach(function (id) { $(id).value = ""; });
+session.formEmoji = "📦"; session.formColor = "#1a73e8";
+session.route = "store"; render();
+} catch (e) { err.textContent = e.message; err.style.display = "block"; }
+}
+function fillEdit(id) {
+var a = findApp(id); if (!a) return;
+session.formEmoji = a.emoji || "📦"; session.formColor = a.color || "#1a73e8";
+$("edit-box").innerHTML = '<div style="border-top:1px solid #f1f3f4;margin-top:10px;padding-top:10px">' +
+'<div class="row"><input class="t" id="e-name" value="' + esc(a.name) + '" style="flex:1"><input class="t" id="e-dev" value="' + esc(a.developer) + '" style="flex:1"></div>' +
+'<div class="row" style="margin-top:8px"><select class="t" id="e-cat">' + CATEGORIES.map(function (c) { return '<option' + (c === a.category ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + '</select>' +
+'<input class="t" id="e-ver" value="' + esc(a.version) + '" style="width:110px"></div>' +
+'<label>Icône</label><div style="margin:2px 0 8px">' + EMOJIS.map(function (em) { return '<button class="em-btn' + (session.formEmoji === em ? " on" : "") + '" type="button" onclick="pickEmoji(\'' + em + '\',this)">' + em + '</button> '; }).join("") + '</div>' +
+'<label>Couleur</label><div style="margin:2px 0 8px">' + COLORS.map(function (c) { return '<button class="col-btn' + (session.formColor === c ? " on" : "") + '" type="button" style="background:' + c + '" onclick="pickColor(\'' + c + '\',this)"></button> '; }).join("") + '</div>' +
+'<label>Description</label><textarea class="t" id="e-desc" rows="3">' + esc(a.description) + '</textarea>' +
+'<div class="row" style="margin-top:8px"><button class="btn" onclick="submitEdit(\'' + id + '\')">Enregistrer</button><button class="btn sec" onclick="$(\'edit-box\').innerHTML=\'\'">Annuler</button></div></div>';
+}
+async function submitEdit(id) {
+try {
+await editApp(id, { name: $("e-name").value.trim(), developer: $("e-dev").value.trim(), category: $("e-cat").value, description: $("e-desc").value.trim(), emoji: session.formEmoji, color: session.formColor, version: $("e-ver").value.trim() });
+$("edit-box").innerHTML = ""; render();
+} catch (e) { flash(e.message, true); render(); }
+}
+function fillUpdate(id) {
+var a = findApp(id); if (!a) return;
+$("edit-box").innerHTML = '<div style="border-top:1px solid #f1f3f4;margin-top:10px;padding-top:10px">' +
+'<p class="muted" style="font-size:13px">Mise à jour de <b>' + esc(a.name) + '</b> (v' + esc(a.version) + ')</p>' +
+'<label style="margin-top:6px">Nouvelle version (ex : 2.0)</label><input class="t" id="u-ver" value="' + esc(a.version) + '" style="width:110px">' +
+'<label style="margin-top:6px">📦 Nouveau fichier APK (obligatoire) — jusqu’à 2 Go</label><input type="file" id="u-file" style="width:100%;margin:2px 0 8px">' +
+'<label>🖼️ Nouveau logo (optionnel)</label><input type="file" id="u-logo" accept="image/*" style="width:100%;margin:2px 0 8px">' +
+'<label style="margin-top:6px">Ajouter des captures d’écran (max ' + SHOT_COUNT + ' au total)</label><input type="file" id="u-shots" accept="image/*" multiple style="width:100%;margin:2px 0 8px">' +
+'<div class="row" style="margin-top:8px"><button class="btn" onclick="submitUpdate(\'' + id + '\')">Publier la mise à jour</button><button class="btn sec" onclick="$(\'edit-box\').innerHTML=\'\'">Annuler</button></div></div>';
+}
+async function submitUpdate(id) {
+try {
+await updateApp(id, $("u-ver").value.trim(), $("u-file").files[0], $("u-logo").files[0], $("u-shots").files);
+$("edit-box").innerHTML = ""; render();
+} catch (e) { flash(e.message, true); render(); }
+}
+async function rmApp(id) {
+var a = findApp(id);
+if (!a || !confirm("Supprimer « " + a.name + " » ? Définitif.")) return;
+try { await deleteApp(id); render(); } catch (e) { flash(e.message, true); render(); }
+}
+async function submitEvent() {
+try {
+await addEvent($("ev-title").value.trim(), $("ev-sub").value.trim(), $("ev-emoji").value.trim(), $("ev-color").value, $("ev-file").files[0]);
+render();
+} catch (e) { flash(e.message, true); render(); }
+}
+async function rmEvent(id) {
+if (!confirm("Supprimer cet événement ?")) return;
+try { await delEvent(id); render(); } catch (e) { flash(e.message, true); render(); }
+}
+async function toggleRole(id) { try { await setRole(id); loadModData().then(render); } catch (e) { flash(e.message, true); render(); } }
+async function banUser(id) { try { await setBanned(id); loadModData().then(render); } catch (e) { flash(e.message, true); render(); } }
+async function maintenanceToggle() { try { await setMaintenance(!settings.maintenance); } catch (e) { flash(e.message, true); render(); } }
+function pickEmoji(em, el) { session.formEmoji = em; var bs = el.parentNode.querySelectorAll(".em-btn"); for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on"); el.classList.add("on"); }
+function pickColor(c, el) { session.formColor = c; var bs = el.parentNode.querySelectorAll(".col-btn"); for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on"); el.classList.add("on"); }
+function applyLogo() {
+var el = $("logo-icon"); if (!el) return;
+el.innerHTML = settings.logo
+? '<img src="' + settings.logo + '" style="width:26px;height:26px;object-fit:contain" alt="Logo">'
+: '<svg width="26" height="26" viewBox="0 0 24 24"><polygon points="1,1 1,12 9,12" fill="#00c3ff"/><polygon points="1,12 1,23 9,12" fill="#00ed64"/><polygon points="1,1 9,12 23,12" fill="#ffde00"/><polygon points="1,23 9,12 23,12" fill="#ff3a44"/></svg>';
+}
+async function saveLogo() {
+var f = $("logo-file") && $("logo-file").files[0];
+if (!f) { flash("Choisis une image d'abord.", true); render(); return; }
+if (f.size > LOGO_MAX) { flash("Logo trop gros (max " + fmtSize(LOGO_MAX) + " — limite de la base cloud).", true); render(); return; }
+try {
+var data = await readFileDataURL(f);
+await setDoc(doc(db, "settings", "main"), { logo: data }, { merge: true });
+flash("🎨 Logo du store enregistré");
+} catch (e) { flash(e.message, true); }
+render();
+}
+async function removeLogo() {
+try { await setDoc(doc(db, "settings", "main"), { logo: null }, { merge: true }); flash("Logo retiré"); }
+catch (e) { flash(e.message, true); }
+render();
+}
+function exportLogo() {
+if (!settings.logo) { flash("Aucun logo personnalisé.", true); render(); return; }
+var a = document.createElement("a"); a.href = settings.logo; a.download = "logo-store.png"; a.click();
+}
+async function delCommentGlobal(cid) {
+if (!confirm("Supprimer ce commentaire ? Définitif.")) return;
+try { await deleteDoc(doc(db, "comments", cid)); await loadModData(); render(); flash("Commentaire supprimé 🗑️"); }
+catch (e) { flash(e.message, true); render(); }
+}
+globalThis.$ = $; globalThis.findApp = findApp; globalThis.session = session;
+globalThis.go = go; globalThis.goModLogin = goModLogin; globalThis.render = render; globalThis.setCat = setCat; globalThis.filterGrid = filterGrid;
+globalThis.downloadApp = downloadApp; globalThis.rateCurrent = rateCurrent;
+globalThis.sendComment = sendComment; globalThis.replyTo = replyTo; globalThis.sendReply = sendReply; globalThis.delCmt = delCmt;
+globalThis.startEditComment = startEditComment; globalThis.cancelEdit = cancelEdit; globalThis.saveCommentEdit = saveCommentEdit;
+globalThis.submitPublish = submitPublish; globalThis.fillEdit = fillEdit; globalThis.submitEdit = submitEdit;
+globalThis.fillUpdate = fillUpdate; globalThis.submitUpdate = submitUpdate; globalThis.rmApp = rmApp; globalThis.delShot = delShot;
+globalThis.submitEvent = submitEvent; globalThis.rmEvent = rmEvent;
+globalThis.toggleRole = toggleRole; globalThis.banUser = banUser; globalThis.maintenanceToggle = maintenanceToggle;
+globalThis.saveLogo = saveLogo; globalThis.exportLogo = exportLogo; globalThis.removeLogo = removeLogo;
+globalThis.delCommentGlobal = delCommentGlobal; globalThis.pickEmoji = pickEmoji; globalThis.pickColor = pickColor;
+globalThis.logout = logout; globalThis.submitAuth = submitAuth; globalThis.copySetupLine = copySetupLine;
+function showSetupBanner() {
+var box = $("setupbox"); if (!box || !session.setupLink) return;
+box.innerHTML = '<div class="banner" style="margin:12px 18px 0;background:#e6f4ea;border:1px solid #34a853;color:#0d652d">' +
+"<b>✅ Base de données partagée créée !</b> Tout s’enregistre tout seul sur le cloud, pour de vrai. Pour que TOUT LE MONDE partage la même base, utilise ce lien (le # à la fin est très important) :" +
+'<input class="t" id="setup-line" readonly value="' + esc(session.setupLink) + '" style="margin-top:10px;font-size:13px">' +
+'<div class="row" style="margin-top:8px"><button class="btn sm" onclick="copySetupLine()">🔗 Copier le lien</button></div></div>';
+}
+function copySetupLine() {
+var inp = $("setup-line");
+if (inp) { try { inp.select(); inp.setSelectionRange(0, 9999); } catch (e) {} }
+try { document.execCommand("copy"); } catch (e) {}
+try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(session.setupLink); } catch (e) {}
+flash("Lien copié ✔ Partage-le et garde le # à la fin, c’est lui qui connecte tout le monde à la même base.");
+render();
+}
+(async function boot() {
+try {
+await ensureBackend();
+try { var fresh = await cloudGet(); if (fresh) DB = fresh; } catch (e) {}
+["users", "apps", "events", "comments", "ratings", "settings"].forEach(function (c) { lastSeen[c] = collSig(c); });
+await ensureOwners();
+await loadMe();
+subscribeAll();
+fireAll();
+startPolling();
+render();
+showSetupBanner();
+} catch (e) {
+/* pas de connexion (panneau sans internet) : on affiche quand même TOUT le site */
+try { await ensureOwners(); } catch (e2) {}
+try { await loadMe(); } catch (e2) {}
+subscribeAll();
+fireAll();
+render();
+}
+})();
+</script>
+</body>
+</html>
