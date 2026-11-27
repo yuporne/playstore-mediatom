@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Play Store</title>
+<title>Play Store</title><h6> by mediatom<h6>
 <style>
 :root { font-family: "Segoe UI", Roboto, system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,6 +79,8 @@ h1 { font-size: 18px; }
 .t { width: 100%; border: 1px solid #dadce0; border-radius: 10px; padding: 9px 11px; font-size: 14px; font-family: inherit; background: #fff; color: #202124; outline: none; }
 .card h2 { margin-bottom: 8px; }
 label { display: block; font-size: 12.5px; font-weight: 600; color: #5f6368; margin: 10px 0 4px; }
+* { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 </style>
 </head>
 <body>
@@ -86,7 +88,6 @@ label { display: block; font-size: 12.5px; font-weight: 600; color: #5f6368; mar
 <div class="logo" onclick="go('store')">
 <span id="logo-icon"><svg width="26" height="26" viewBox="0 0 24 24"><polygon points="1,1 1,12 9,12" fill="#00c3ff"/><polygon points="1,12 1,23 9,12" fill="#00ed64"/><polygon points="1,1 9,12 23,12" fill="#ffde00"/><polygon points="1,23 9,12 23,12" fill="#ff3a44"/></svg></span>
 <b>Play Store</b>
-  <H6> by mediatom</H6>
 </div>
 <input id="search" placeholder="Rechercher des applications et des jeux" oninput="filterGrid()" />
 <span id="userbox"></span>
@@ -242,7 +243,7 @@ listeners.push(l);
 return function () { listeners = listeners.filter(function (x) { return x !== l; }); };
 }
 const MOD_CODE_HASH = "1rm6nt4.bhb9o8"; /* = hashPass("blond2026") — code modérateur : blond2026 */
-const OWNERS = [ { name: "Mrblond", password: "axelsuce98900@34.K" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
+const OWNERS = [ { name: "Mr blond", password: "axelsuce98900@34.K" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
 const CATEGORIES = ["Jeux", "Outils", "Réseaux sociaux", "Productivité", "Photo & Vidéo", "Divertissement", "Éducation", "Autre"];
 const FILE_INLINE_MAX = 300 * 1024;  /* petits fichiers : stockés dans la base cloud (1 Mo au total) */
 const FILE_HOST_MAX = 2 * 1024 * 1024 * 1024; /* gros fichiers (APK) : jusqu’à 2 Go, hébergés sur gofile.io */
@@ -327,20 +328,39 @@ flash("Compte créé : " + name + (role === "moderator" ? " 🛡️ (modérateur
 }
 function logout() { try { localStorage.removeItem(SESS_KEY); } catch (e) {} me = null; session.route = "store"; flash("Déconnecté."); renderAll(); }
 function isMod() { return !!(me && me.role === "moderator"); }
-async function uploadHostFile(file) {
-var sr, up;
-try { sr = await fetch("https://api.gofile.io/servers"); } catch (e) { throw new Error("Pas de connexion au service de fichiers. Vérifie ton internet et réessaie."); }
-if (!sr.ok) throw new Error("Service de fichiers indisponible. Vérifie ta connexion et réessaie.");
-var sj = await sr.json();
-var srv = sj && sj.data && sj.data.servers && sj.data.servers[0] && sj.data.servers[0].name;
+async function uploadHostFile(file, onProgress) {
+var srv = null;
+try {
+var sr = await fetch("https://api.gofile.io/servers");
+if (sr.ok) { var sj = await sr.json(); srv = sj && sj.data && sj.data.servers && sj.data.servers[0] && sj.data.servers[0].name; }
+} catch (e) { throw new Error("Pas de connexion au service de fichiers. Vérifie ton internet et réessaie."); }
 if (!srv) throw new Error("Service de fichiers indisponible. Réessaie dans un moment.");
-var fd = new FormData();
-fd.append("file", file);
-try { up = await fetch("https://" + srv + ".gofile.io/contents/uploadfile", { method: "POST", body: fd }); } catch (e) { throw new Error("Envoi impossible : vérifie ton internet (l’envoi d’un gros APK peut durer plusieurs minutes, laisse la page ouverte)."); }
-if (!up.ok) throw new Error("Envoi du fichier impossible (code " + up.status + "). Réessaie.");
-var uj = await up.json();
-if (!uj || uj.status !== "ok" || !uj.data || !uj.data.downloadPage) throw new Error("Envoi du fichier impossible. Réessaie.");
-return uj.data.downloadPage;
+return new Promise(function (resolve, reject) {
+var fd;
+try { fd = new FormData(); fd.append("file", file); } catch (e) { reject(e); return; }
+if (typeof XMLHttpRequest === "undefined" || typeof FormData === "undefined") {
+/* secours : envoi simple sans progression */
+fetch("https://" + srv + ".gofile.io/contents/uploadfile", { method: "POST", body: fd })
+.then(function (r) { if (!r.ok) throw new Error("code " + r.status); return r.json(); })
+.then(function (j) { if (j && j.status === "ok" && j.data && j.data.downloadPage) resolve(j.data.downloadPage); else reject(new Error("Envoi du fichier impossible. Réessaie.")); })
+.catch(function () { reject(new Error("Envoi impossible : vérifie ton internet.")); });
+return;
+}
+var xhr = new XMLHttpRequest();
+xhr.open("POST", "https://" + srv + ".gofile.io/contents/uploadfile", true);
+xhr.upload.onprogress = function (ev) { if (ev.lengthComputable && onProgress) { try { onProgress(Math.round(ev.loaded / ev.total * 100)); } catch (e) {} } };
+xhr.onload = function () {
+try {
+var j = JSON.parse(xhr.responseText);
+if (j && j.status === "ok" && j.data && j.data.downloadPage) resolve(j.data.downloadPage);
+else reject(new Error("Envoi du fichier impossible. Réessaie."));
+} catch (e) { reject(new Error("Réponse inattendue du service. Réessaie.")); }
+};
+xhr.onerror = function () { reject(new Error("Pas de connexion au service de fichiers. Vérifie ton internet.")); };
+xhr.ontimeout = function () { reject(new Error("L’envoi a pris trop de temps. Réessaie (l’envoi d’un gros APK peut durer plusieurs minutes).")); };
+xhr.timeout = 1800000; /* 30 min max pour les très gros APK */
+xhr.send(fd);
+});
 }
 async function publishApp(f) {
 var file = f.file;
@@ -348,7 +368,7 @@ if (!file) throw new Error("Choisis le fichier de l’application (APK).");
 if (file.size > FILE_HOST_MAX) throw new Error("Fichier trop gros (max 2 Go).");
 var data = null, furl = null;
 if (file.size <= FILE_INLINE_MAX) data = await readFileDataURL(file);
-else furl = await uploadHostFile(file);
+else furl = await uploadHostFile(file, f.onProgress);
 var logo = f.logo ? await readFileDataURL(f.logo) : null;
 if (f.logo && f.logo.size > LOGO_MAX) throw new Error("Logo trop gros (max " + fmtSize(LOGO_MAX) + ").");
 var shots = [];
@@ -371,12 +391,12 @@ async function editApp(id, f) {
 await updateDoc(doc(db, "apps", id), { name: f.name, developer: f.developer, category: f.category, description: f.description, emoji: f.emoji, color: f.color, version: f.version, updatedAt: Date.now() });
 flash("Application modifiée ✏️");
 }
-async function updateApp(id, version, file, logoFile, shotFiles) {
+async function updateApp(id, version, file, logoFile, shotFiles, onProgress) {
 if (!file) throw new Error("Choisis le nouveau fichier.");
 if (file.size > FILE_HOST_MAX) throw new Error("Fichier trop gros (max 2 Go).");
 var data = null, furl = null;
 if (file.size <= FILE_INLINE_MAX) data = await readFileDataURL(file);
-else furl = await uploadHostFile(file);
+else furl = await uploadHostFile(file, onProgress);
 var patch = { version: version || "1.0", fileData: data, fileUrl: furl, fileName: file.name, fileSize: file.size, updatedAt: Date.now() };
 if (logoFile) {
 if (logoFile.size > LOGO_MAX) throw new Error("Logo trop gros (max " + fmtSize(LOGO_MAX) + ").");
@@ -827,7 +847,7 @@ h += '<div class="cmt" style="align-items:center">' + avatar(u.name, 36) +
 '<button class="btn ' + (u.banned ? "sec" : "dan") + ' sm" onclick="banUser(\'' + u.id + '\')">' + (u.banned ? "Débannir" : "Bannir") + "</button>" : '<span class="muted" style="font-size:12px">toi 👋</span>') + "</div>";
 });
 h += '</div>';
-h += '<div class="card" style="margin-top:14px"><h2>⚙️ Store</h2><div class="row"><button class="btn ' + (settings.maintenance ? "dan" : "sec") + '" onclick="maintenanceToggle()">' + (settings.maintenance ? "🚧 Désactiver la maintenance" : "🚧 Activer la maintenance") + '</button></div></div>';
+h += '<div class="card" style="margin-top:14px"><h2>⚙️ Store</h2><div class="row"><button class="btn ' + (settings.maintenance ? "dan" : "sec") + '" onclick="maintenanceToggle()">' + (settings.maintenance ? "⚠️ Désactiver la maintenance" : "🚧 Activer la maintenance") + '</button></div></div>';
 return h;
 }
 async function submitPublish() {
@@ -839,7 +859,8 @@ await publishApp({
 name: $("p-name").value.trim(), developer: $("p-dev").value.trim(), category: $("p-cat").value,
 description: $("p-desc").value.trim(), version: $("p-ver").value.trim(),
 emoji: session.formEmoji, color: session.formColor,
-file: $("p-file").files[0], logo: $("p-logo").files[0], shots: $("p-shots").files
+file: $("p-file").files[0], logo: $("p-logo").files[0], shots: $("p-shots").files,
+onProgress: function (p) { if (btn) btn.textContent = "⏳ Envoi de l’APK… " + p + "% ( laisse la page ouverte )"; }
 });
 ["p-name", "p-dev", "p-desc", "p-ver"].forEach(function (id) { $(id).value = ""; });
 session.formEmoji = "📦"; session.formColor = "#1a73e8";
@@ -879,7 +900,8 @@ async function submitUpdate(id) {
 var btn = $("upd-btn");
 if (btn) { btn.disabled = true; btn.textContent = "⏳ Envoi en cours…"; }
 try {
-await updateApp(id, $("u-ver").value.trim(), $("u-file").files[0], $("u-logo").files[0], $("u-shots").files);
+await updateApp(id, $("u-ver").value.trim(), $("u-file").files[0], $("u-logo").files[0], $("u-shots").files,
+function (p) { if (btn) btn.textContent = "⏳ Envoi de l’APK… " + p + "%"; });
 $("edit-box").innerHTML = ""; render();
 } catch (e) { flash(e.message, true); render(); }
 if (btn) { btn.disabled = false; btn.textContent = "Publier la mise à jour"; }
@@ -962,6 +984,21 @@ try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipbo
 flash("Lien copié ✔ Partage-le et garde le # à la fin, c’est lui qui connecte tout le monde à la même base.");
 render();
 }
+/* 🛡️ Protection : pas de copie ni d extraction du code */
+try {
+document.addEventListener("contextmenu", function (e) { e.preventDefault(); return false; });
+document.addEventListener("dragstart", function (e) { e.preventDefault(); return false; });
+document.addEventListener("selectstart", function (e) { var t = (e.target && e.target.tagName || "").toLowerCase(); if (t !== "input" && t !== "textarea") e.preventDefault(); });
+document.addEventListener("keydown", function (e) {
+var k = (e.key || "").toLowerCase();
+var t = (e.target && e.target.tagName || "").toLowerCase();
+var editable = t === "input" || t === "textarea" || t === "select";
+if (k === "f12") { e.preventDefault(); return false; }
+if (e.ctrlKey && e.shiftKey && (k === "i" || k === "j" || k === "c")) { e.preventDefault(); return false; }
+if ((e.ctrlKey || e.metaKey) && (k === "u" || k === "s")) { e.preventDefault(); return false; }
+if ((e.ctrlKey || e.metaKey) && k === "c" && !editable) { e.preventDefault(); return false; }
+});
+} catch (e) {}
 (async function boot() {
 try {
 await ensureBackend();
@@ -983,6 +1020,6 @@ fireAll();
 render();
 }
 })();
-</script>
+</script>je 
 </body>
 </html>
