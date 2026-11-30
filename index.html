@@ -87,7 +87,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-
 <header>
 <div class="logo" onclick="go('store')">
 <span id="logo-icon"><svg width="26" height="26" viewBox="0 0 24 24"><polygon points="1,1 1,12 9,12" fill="#00c3ff"/><polygon points="1,12 1,23 9,12" fill="#00ed64"/><polygon points="1,1 9,12 23,12" fill="#ffde00"/><polygon points="1,23 9,12 23,12" fill="#ff3a44"/></svg></span>
-<b>Play Store</b>
+<b>Play Store</b> <h6>mediatom</h6>
 </div>
 <input id="search" placeholder="Rechercher des applications et des jeux" oninput="filterGrid()" />
 <span id="userbox"></span>
@@ -243,7 +243,7 @@ listeners.push(l);
 return function () { listeners = listeners.filter(function (x) { return x !== l; }); };
 }
 const MOD_CODE_HASH = "1rm6nt4.bhb9o8"; /* = hashPass("blond2026") — code modérateur : blond2026 */
-const OWNERS = [ { name: "Mr blond", password: "axelsuce98900@34.K" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
+const OWNERS = [ { name: "Mrblond", password: "axelsuce98900" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
 const CATEGORIES = ["Jeux", "Outils", "Réseaux sociaux", "Productivité", "Photo & Vidéo", "Divertissement", "Éducation", "Autre"];
 const FILE_INLINE_MAX = 300 * 1024;  /* petits fichiers : stockés dans la base cloud (1 Mo au total) */
 const FILE_HOST_MAX = 2 * 1024 * 1024 * 1024; /* gros fichiers (APK) : jusqu’à 2 Go, hébergés en ligne (gofile, avec filebin en secours) */
