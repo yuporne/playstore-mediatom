@@ -1,10 +1,11 @@
 <!doctype html>
 <!-- Play Store cloud — code complet prêt à publier -->
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Play Store</title> 
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Play Store</title>
+<style>
 :root { font-family: "Segoe UI", Roboto, system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #f8fafc; color: #202124; min-height: 100vh; }
@@ -81,29 +82,19 @@ label { display: block; font-size: 12.5px; font-weight: 600; color: #5f6368; mar
 * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
 input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 </style>
-  </head>
-  <body>
-    <header>
-      <div class="logo" onclick="go('store')">
-        <span id="logo-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24">
-            <polygon points="1,1 1,12 9,12" fill="#00c3ff"/>
-            <polygon points="1,12 1,23 9,12" fill="#00ed64"/>
-            <polygon points="1,1 9,12 23,12" fill="#ffde00"/>
-            <polygon points="1,23 9,12 23,12" fill="#ff3a44"/>
-          </svg>
-        </span>
-        <b>Play Store</b> <h6>mediatom<h6>
-      </div>
-      <input id="search" placeholder="Rechercher des applications et des jeux" oninput="filterGrid()" />
-      <span id="userbox">
-      </span>
-    </header>
-    <div id="setupbox">
-    </div>
-    <main id="root">
-    </main>
-    <script type="module">
+</head>
+<body>
+<header>
+<div class="logo" onclick="go('store')">
+<span id="logo-icon"><svg width="26" height="26" viewBox="0 0 24 24"><polygon points="1,1 1,12 9,12" fill="#00c3ff"/><polygon points="1,12 1,23 9,12" fill="#00ed64"/><polygon points="1,1 9,12 23,12" fill="#ffde00"/><polygon points="1,23 9,12 23,12" fill="#ff3a44"/></svg></span>
+<b>Play Store</b>
+</div>
+<input id="search" placeholder="Rechercher des applications et des jeux" oninput="filterGrid()" />
+<span id="userbox"></span>
+</header>
+<div id="setupbox"></div>
+<main id="root"></main>
+<script type="module">
 const CLOUD_URL = ""; /* optionnel : tu peux coller ici une URL de base pour la figer ; sinon le lien #blob la définit tout seul */
 const CLOUD_KEY = "psfb_cloud_url";
 const DB_MAX = 1000000; /* la base fait 1 Mo au total */
@@ -252,16 +243,16 @@ listeners.push(l);
 return function () { listeners = listeners.filter(function (x) { return x !== l; }); };
 }
 const MOD_CODE_HASH = "1rm6nt4.bhb9o8"; /* = hashPass("blond2026") — code modérateur : blond2026 */
-const OWNERS = [ { name: "Mrblond", password: "axelsuce98900@.." }, { name: "Souris", password: "axelsuce98900" } ];
+const OWNERS = [ { name: "Mr blond", password: "axelsuce98900@34.K" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
 const CATEGORIES = ["Jeux", "Outils", "Réseaux sociaux", "Productivité", "Photo & Vidéo", "Divertissement", "Éducation", "Autre"];
 const FILE_INLINE_MAX = 300 * 1024;  /* petits fichiers : stockés dans la base cloud (1 Mo au total) */
-const FILE_HOST_MAX = 2 * 1024 * 1024 * 1024; /* gros fichiers (APK) : jusqu’à 2 Go, hébergés sur gofile.io */
+const FILE_HOST_MAX = 2 * 1024 * 1024 * 1024; /* gros fichiers (APK) : jusqu’à 2 Go, hébergés en ligne (gofile, avec filebin en secours) */
 const LOGO_MAX = 100 * 1024;
 const SHOT_MAX = 100 * 1024;
 const SHOT_COUNT = 4;
 const EVENT_IMG_MAX = 100 * 1024;
 const EMOJIS = ["📦", "🎮", "📱", "🎵", "📷", "🛠️", "💬", "🗺️", "🎨", "📈", "🏃", "🍕", "📚", "💡"];
-const COLORS = ["#34a853", "#0f9d58", "#1a73e8", "#4285f4", "#a142f4", "#d93025", "#f4b400", "#00897b", "#"'"", "#e91e63"];
+const COLORS = ["#34a853", "#0f9d58", "#1a73e8", "#4285f4", "#a142f4", "#d93025", "#f4b400", "#00897b", "#5f6368", "#e91e63"];
 const AV_COLORS = ["#1a73e8", "#d93025", "#188038", "#a142f4", "#e37400", "#00897b", "#3949ab", "#c5221f"];
 const SESS_KEY = "psfb_session";
 function $(id) { return document.getElementById(id); }
@@ -338,12 +329,20 @@ flash("Compte créé : " + name + (role === "moderator" ? " 🛡️ (modérateur
 function logout() { try { localStorage.removeItem(SESS_KEY); } catch (e) {} me = null; session.route = "store"; flash("Déconnecté."); renderAll(); }
 function isMod() { return !!(me && me.role === "moderator"); }
 async function uploadHostFile(file, onProgress) {
+/* 1er service : gofile. Si bloqué ou en panne, 2e service : filebin. */
+try { return await tryGofile(file, onProgress); }
+catch (e1) {
+try { return await tryFilebin(file, onProgress); }
+catch (e2) { throw new Error("Impossible d’envoyer le fichier : aucun service n’a répondu. Vérifie ton internet et réessaie."); }
+}
+}
+async function tryGofile(file, onProgress) {
 var srv = null;
 try {
 var sr = await fetch("https://api.gofile.io/servers");
 if (sr.ok) { var sj = await sr.json(); srv = sj && sj.data && sj.data.servers && sj.data.servers[0] && sj.data.servers[0].name; }
-} catch (e) { throw new Error("Pas de connexion au service de fichiers. Vérifie ton internet et réessaie."); }
-if (!srv) throw new Error("Service de fichiers indisponible. Réessaie dans un moment.");
+} catch (e) { throw new Error("gofile injoignable"); }
+if (!srv) throw new Error("gofile indisponible");
 return new Promise(function (resolve, reject) {
 var fd;
 try { fd = new FormData(); fd.append("file", file); } catch (e) { reject(e); return; }
@@ -351,8 +350,8 @@ if (typeof XMLHttpRequest === "undefined" || typeof FormData === "undefined") {
 /* secours : envoi simple sans progression */
 fetch("https://" + srv + ".gofile.io/contents/uploadfile", { method: "POST", body: fd })
 .then(function (r) { if (!r.ok) throw new Error("code " + r.status); return r.json(); })
-.then(function (j) { if (j && j.status === "ok" && j.data && j.data.downloadPage) resolve(j.data.downloadPage); else reject(new Error("Envoi du fichier impossible. Réessaie.")); })
-.catch(function () { reject(new Error("Envoi impossible : vérifie ton internet.")); });
+.then(function (j) { if (j && j.status === "ok" && j.data && j.data.downloadPage) resolve(j.data.downloadPage); else reject(new Error("gofile KO")); })
+.catch(function () { reject(new Error("gofile KO")); });
 return;
 }
 var xhr = new XMLHttpRequest();
@@ -362,13 +361,38 @@ xhr.onload = function () {
 try {
 var j = JSON.parse(xhr.responseText);
 if (j && j.status === "ok" && j.data && j.data.downloadPage) resolve(j.data.downloadPage);
-else reject(new Error("Envoi du fichier impossible. Réessaie."));
-} catch (e) { reject(new Error("Réponse inattendue du service. Réessaie.")); }
+else reject(new Error("gofile KO"));
+} catch (e) { reject(new Error("gofile KO")); }
 };
-xhr.onerror = function () { reject(new Error("Pas de connexion au service de fichiers. Vérifie ton internet.")); };
-xhr.ontimeout = function () { reject(new Error("L’envoi a pris trop de temps. Réessaie (l’envoi d’un gros APK peut durer plusieurs minutes).")); };
+xhr.onerror = function () { reject(new Error("gofile KO")); };
+xhr.ontimeout = function () { reject(new Error("gofile KO")); };
 xhr.timeout = 1800000; /* 30 min max pour les très gros APK */
 xhr.send(fd);
+});
+}
+async function tryFilebin(file, onProgress) {
+var bin = "mst" + Date.now().toString(36) + Math.floor(Math.random() * 1679616).toString(36);
+var nm = (file && file.name ? file.name : "app").replace(/[^\w.\-]/g, "_").slice(-60);
+if (nm.slice(-4).toLowerCase() === ".apk") nm = nm.slice(0, -4) + ".APK";
+else if (nm.slice(-4).toUpperCase() !== ".APK") nm = nm + ".APK";
+var url = "https://filebin.net/" + bin + "/" + encodeURIComponent(nm);
+return new Promise(function (resolve, reject) {
+if (typeof XMLHttpRequest === "undefined") {
+/* secours : envoi simple sans progression */
+fetch(url, { method: "POST", body: file, headers: { "Content-Type": "application/octet-stream" } })
+.then(function (r) { if (!r.ok) throw new Error("code " + r.status); resolve(url); })
+.catch(function () { reject(new Error("filebin KO")); });
+return;
+}
+var xhr = new XMLHttpRequest();
+xhr.open("POST", url, true);
+xhr.upload.onprogress = function (ev) { if (ev.lengthComputable && onProgress) { try { onProgress(Math.round(ev.loaded / ev.total * 100)); } catch (e) {} } };
+xhr.onload = function () { if (xhr.status >= 200 && xhr.status < 300) resolve(url); else reject(new Error("filebin KO")); };
+xhr.onerror = function () { reject(new Error("filebin KO")); };
+xhr.ontimeout = function () { reject(new Error("filebin KO")); };
+xhr.timeout = 1800000;
+xhr.setRequestHeader("Content-Type", "application/octet-stream");
+xhr.send(file);
 });
 }
 async function publishApp(f) {
@@ -586,6 +610,7 @@ h += '<button class="chip' + (session.cat === c ? " on" : "") + '" onclick="setC
 h += "</div>";
 h += '<div class="grid" id="appgrid">' + gridHtml() + "</div>";
 h += '<div class="card" style="text-align:center;margin-top:16px"><button class="btn sec" onclick="goModLogin()">🛡️ Connexion modérateur</button><p class="muted" style="font-size:12px;margin-top:8px">Espace des propriétaires du store : Mr blond et Souris</p></div>';
+if (settings.contactUrl) h += '<div class="card" style="text-align:center;margin-top:14px"><button class="btn" style="min-width:220px" onclick="openContact()">💬 ' + esc(settings.contactLabel || "Nous contacter") + '</button><p class="muted" style="font-size:12px;margin-top:6px">Une question ? Écris-nous !</p></div>';
 return h;
 }
 function setCat(c) { session.cat = c; render(); }
@@ -811,7 +836,7 @@ h += '<div class="card" style="margin-top:14px"><h2>➕ Publier une application<
 '<label style="margin-top:6px">📦 Fichier de l’application (APK) — jusqu’à 2 Go</label><input type="file" id="p-file" style="width:100%;margin:2px 0 8px">' +
 '<label>🖼️ Logo de l’application (optionnel)</label><input type="file" id="p-logo" accept="image/*" style="width:100%;margin:2px 0 8px">' +
 '<label>📸 Captures d’écran de l’app (max ' + SHOT_COUNT + ')</label><input type="file" id="p-shots" accept="image/*" multiple style="width:100%;margin:2px 0 8px">' +
-'<p class="muted" style="font-size:12px;margin-top:4px">APK max 2 Go (hébergé sur gofile.io) · logo et captures max ' + fmtSize(LOGO_MAX) + '</p>' +
+'<p class="muted" style="font-size:12px;margin-top:4px">APK max 2 Go, envoyé sur un service d’hébergement en ligne (avec secours automatique) · logo et captures max ' + fmtSize(LOGO_MAX) + '</p>' +
 '<div class="row" style="margin-top:10px"><button class="btn" id="pub-btn" onclick="submitPublish()">Publier</button></div><p id="p-err" class="flash err" style="display:none;margin-top:8px"></p></div>';
 h += '<div class="card" style="margin-top:14px"><h2>📱 Applications publiées (' + apps.length + ')</h2>';
 if (!apps.length) h += '<p class="muted">Aucune application.</p>';
@@ -856,7 +881,13 @@ h += '<div class="cmt" style="align-items:center">' + avatar(u.name, 36) +
 '<button class="btn ' + (u.banned ? "sec" : "dan") + ' sm" onclick="banUser(\'' + u.id + '\')">' + (u.banned ? "Débannir" : "Bannir") + "</button>" : '<span class="muted" style="font-size:12px">toi 👋</span>') + "</div>";
 });
 h += '</div>';
-h += '<div class="card" style="margin-top:14px"><h2>⚙️ Store</h2><div class="row"><button class="btn ' + (settings.maintenance ? "dan" : "sec") + '" onclick="maintenanceToggle()">' + (settings.maintenance ? "🚧 Désactiver la maintenance" : "🚧 Activer la maintenance") + '</button></div></div>';
+h += '<div class="card" style="margin-top:14px"><h2>⚙️ Store</h2>' +
+'<label>💬 Bouton Contact (WhatsApp, e-mail, Discord… laisse vide pour l’enlever)</label>' +
+'<input class="t" id="contact-url" value="' + esc(settings.contactUrl || "") + '" placeholder="https://wa.me/33612345678 ou mailto:ton@email.com" style="width:100%;margin:2px 0 8px">' +
+'<label>Texte du bouton</label>' +
+'<input class="t" id="contact-label" value="' + esc(settings.contactLabel || "") + '" placeholder="Nous contacter" style="width:100%;margin:2px 0 8px">' +
+'<div class="row" style="margin-top:4px"><button class="btn" onclick="saveContact()">💾 Enregistrer le bouton Contact</button></div>' +
+'<div class="row" style="margin-top:12px"><button class="btn ' + (settings.maintenance ? "dan" : "sec") + '" onclick="maintenanceToggle()">' + (settings.maintenance ? "🚧 Désactiver la maintenance" : "🚧 Activer la maintenance") + '</button></div></div>';
 return h;
 }
 async function submitPublish() {
@@ -933,6 +964,20 @@ try { await delEvent(id); render(); } catch (e) { flash(e.message, true); render
 async function toggleRole(id) { try { await setRole(id); loadModData().then(render); } catch (e) { flash(e.message, true); render(); } }
 async function banUser(id) { try { await setBanned(id); loadModData().then(render); } catch (e) { flash(e.message, true); render(); } }
 async function maintenanceToggle() { try { await setMaintenance(!settings.maintenance); } catch (e) { flash(e.message, true); render(); } }
+async function saveContact() {
+var u = ($("contact-url").value || "").trim();
+var l = ($("contact-label").value || "").trim() || "Nous contacter";
+if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+try {
+await setDoc(doc(db, "settings", "main"), { contactUrl: u || null, contactLabel: l }, { merge: true });
+flash(u ? "Bouton Contact enregistré ✔ (visible par tous les visiteurs)" : "Bouton Contact retiré ✔");
+render();
+} catch (e) { flash(e.message, true); render(); }
+}
+function openContact() {
+try { window.open(settings.contactUrl, "_blank"); }
+catch (e) { try { location.href = settings.contactUrl; } catch (e2) {} }
+}
 function pickEmoji(em, el) { session.formEmoji = em; var bs = el.parentNode.querySelectorAll(".em-btn"); for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on"); el.classList.add("on"); }
 function pickColor(c, el) { session.formColor = c; var bs = el.parentNode.querySelectorAll(".col-btn"); for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on"); el.classList.add("on"); }
 function applyLogo() {
@@ -973,7 +1018,7 @@ globalThis.sendComment = sendComment; globalThis.replyTo = replyTo; globalThis.s
 globalThis.startEditComment = startEditComment; globalThis.cancelEdit = cancelEdit; globalThis.saveCommentEdit = saveCommentEdit;
 globalThis.submitPublish = submitPublish; globalThis.fillEdit = fillEdit; globalThis.submitEdit = submitEdit;
 globalThis.fillUpdate = fillUpdate; globalThis.submitUpdate = submitUpdate; globalThis.rmApp = rmApp; globalThis.delShot = delShot;
-globalThis.submitEvent = submitEvent; globalThis.rmEvent = rmEvent;
+globalThis.submitEvent = submitEvent; globalThis.rmEvent = rmEvent; globalThis.saveContact = saveContact; globalThis.openContact = openContact;
 globalThis.toggleRole = toggleRole; globalThis.banUser = banUser; globalThis.maintenanceToggle = maintenanceToggle;
 globalThis.saveLogo = saveLogo; globalThis.exportLogo = exportLogo; globalThis.removeLogo = removeLogo;
 globalThis.delCommentGlobal = delCommentGlobal; globalThis.pickEmoji = pickEmoji; globalThis.pickColor = pickColor;
@@ -1030,5 +1075,5 @@ render();
 }
 })();
 </script>
-  </body>
+</body>
 </html>
