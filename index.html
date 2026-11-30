@@ -87,7 +87,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-
 <header>
 <div class="logo" onclick="go('store')">
 <span id="logo-icon"><svg width="26" height="26" viewBox="0 0 24 24"><polygon points="1,1 1,12 9,12" fill="#00c3ff"/><polygon points="1,12 1,23 9,12" fill="#00ed64"/><polygon points="1,1 9,12 23,12" fill="#ffde00"/><polygon points="1,23 9,12 23,12" fill="#ff3a44"/></svg></span>
-<b>Play Store</b><h6> by mediatom<h6>
+<b>Play Store</b>
 </div>
 <input id="search" placeholder="Rechercher des applications et des jeux" oninput="filterGrid()" />
 <span id="userbox"></span>
@@ -243,7 +243,7 @@ listeners.push(l);
 return function () { listeners = listeners.filter(function (x) { return x !== l; }); };
 }
 const MOD_CODE_HASH = "1rm6nt4.bhb9o8"; /* = hashPass("blond2026") — code modérateur : blond2026 */
-const OWNERS = [ { name: "Mr blond", password: "axelsuce98900@34" }, { name: "Souris", password: "souricapote98900sexculm" } ];
+const OWNERS = [ { name: "Mr blond", password: "axelsuce98900@34.K" }, { name: "Souris", password: "axelsuce98900@34.K" } ];
 const CATEGORIES = ["Jeux", "Outils", "Réseaux sociaux", "Productivité", "Photo & Vidéo", "Divertissement", "Éducation", "Autre"];
 const FILE_INLINE_MAX = 300 * 1024;  /* petits fichiers : stockés dans la base cloud (1 Mo au total) */
 const FILE_HOST_MAX = 2 * 1024 * 1024 * 1024; /* gros fichiers (APK) : jusqu’à 2 Go, hébergés sur gofile.io */
@@ -546,7 +546,7 @@ var root = $("root");
 var h = "";
 if (session.flash) { h += '<div class="flash' + (session.flashErr ? " err" : "") + '">' + esc(session.flash) + "</div>"; session.flash = null; }
 if (settings.maintenance && (!u || u.role !== "moderator") && session.route !== "auth") {
-h += '<div class="card" style="text-align:center;padding:40px"><div style="font-size:44px">🧭</div><h2>Store en maintenance</h2><p class="muted">De retour bientôt !</p></div>';
+h += '<div class="card" style="text-align:center;padding:40px"><div style="font-size:44px">🚧</div><h2>Store en maintenance</h2><p class="muted">De retour bientôt !</p></div>';
 } else if (session.route === "auth") h += authHtml();
 else if (session.route === "app") h += appHtml(findApp(session.appId));
 else if (session.route === "mod" && isMod()) h += modHtml();
@@ -577,6 +577,7 @@ h += '<button class="chip' + (session.cat === c ? " on" : "") + '" onclick="setC
 h += "</div>";
 h += '<div class="grid" id="appgrid">' + gridHtml() + "</div>";
 h += '<div class="card" style="text-align:center;margin-top:16px"><button class="btn sec" onclick="goModLogin()">🛡️ Connexion modérateur</button><p class="muted" style="font-size:12px;margin-top:8px">Espace des propriétaires du store : Mr blond et Souris</p></div>';
+if (settings.contactUrl) h += '<div class="card" style="text-align:center;margin-top:14px"><button class="btn" style="min-width:220px" onclick="openContact()">💬 ' + esc(settings.contactLabel || "Nous contacter") + '</button><p class="muted" style="font-size:12px;margin-top:6px">Une question ? Écris-nous !</p></div>';
 return h;
 }
 function setCat(c) { session.cat = c; render(); }
@@ -594,7 +595,7 @@ return apps.filter(function (a) { return session.cat === "Toutes" || a.category 
 }
 function gridHtml() {
 var list = visibleApps();
-if (!list.length) return '<div class="card" style="grid-column:1/-1;text-align:center;padding:30px"><div style="font-size:40px">🙊💦</div><h2>Bienvenue sur le Play Store 👋</h2><p class="muted">Aucune application pour le moment. Un modérateur peut en publier une.</p></div>';
+if (!list.length) return '<div class="card" style="grid-column:1/-1;text-align:center;padding:30px"><div style="font-size:40px">📱</div><h2>Bienvenue sur le Play Store 👋</h2><p class="muted">Aucune application pour le moment. Un modérateur peut en publier une.</p></div>';
 return list.map(appCardHtml).join("");
 }
 function appCardHtml(a) {
@@ -847,7 +848,13 @@ h += '<div class="cmt" style="align-items:center">' + avatar(u.name, 36) +
 '<button class="btn ' + (u.banned ? "sec" : "dan") + ' sm" onclick="banUser(\'' + u.id + '\')">' + (u.banned ? "Débannir" : "Bannir") + "</button>" : '<span class="muted" style="font-size:12px">toi 👋</span>') + "</div>";
 });
 h += '</div>';
-h += '<div class="card" style="margin-top:14px"><h2>⚙️ Store</h2><div class="row"><button class="btn ' + (settings.maintenance ? "dan" : "sec") + '" onclick="maintenanceToggle()">' + (settings.maintenance ? "⚠️ Désactiver la maintenance" : "🚧 Activer la maintenance") + '</button></div></div>';
+h += '<div class="card" style="margin-top:14px"><h2>⚙️ Store</h2>' +
+'<label>💬 Bouton Contact (WhatsApp, e-mail, Discord… laisse vide pour l’enlever)</label>' +
+'<input class="t" id="contact-url" value="' + esc(settings.contactUrl || "") + '" placeholder="https://wa.me/33612345678 ou mailto:ton@email.com" style="width:100%;margin:2px 0 8px">' +
+'<label>Texte du bouton</label>' +
+'<input class="t" id="contact-label" value="' + esc(settings.contactLabel || "") + '" placeholder="Nous contacter" style="width:100%;margin:2px 0 8px">' +
+'<div class="row" style="margin-top:4px"><button class="btn" onclick="saveContact()">💾 Enregistrer le bouton Contact</button></div>' +
+'<div class="row" style="margin-top:12px"><button class="btn ' + (settings.maintenance ? "dan" : "sec") + '" onclick="maintenanceToggle()">' + (settings.maintenance ? "🚧 Désactiver la maintenance" : "🚧 Activer la maintenance") + '</button></div></div>';
 return h;
 }
 async function submitPublish() {
@@ -924,6 +931,20 @@ try { await delEvent(id); render(); } catch (e) { flash(e.message, true); render
 async function toggleRole(id) { try { await setRole(id); loadModData().then(render); } catch (e) { flash(e.message, true); render(); } }
 async function banUser(id) { try { await setBanned(id); loadModData().then(render); } catch (e) { flash(e.message, true); render(); } }
 async function maintenanceToggle() { try { await setMaintenance(!settings.maintenance); } catch (e) { flash(e.message, true); render(); } }
+async function saveContact() {
+var u = ($("contact-url").value || "").trim();
+var l = ($("contact-label").value || "").trim() || "Nous contacter";
+if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+try {
+await setDoc(doc(db, "settings", "main"), { contactUrl: u || null, contactLabel: l }, { merge: true });
+flash(u ? "Bouton Contact enregistré ✔ (visible par tous les visiteurs)" : "Bouton Contact retiré ✔");
+render();
+} catch (e) { flash(e.message, true); render(); }
+}
+function openContact() {
+try { window.open(settings.contactUrl, "_blank"); }
+catch (e) { try { location.href = settings.contactUrl; } catch (e2) {} }
+}
 function pickEmoji(em, el) { session.formEmoji = em; var bs = el.parentNode.querySelectorAll(".em-btn"); for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on"); el.classList.add("on"); }
 function pickColor(c, el) { session.formColor = c; var bs = el.parentNode.querySelectorAll(".col-btn"); for (var i = 0; i < bs.length; i++) bs[i].classList.remove("on"); el.classList.add("on"); }
 function applyLogo() {
@@ -964,7 +985,7 @@ globalThis.sendComment = sendComment; globalThis.replyTo = replyTo; globalThis.s
 globalThis.startEditComment = startEditComment; globalThis.cancelEdit = cancelEdit; globalThis.saveCommentEdit = saveCommentEdit;
 globalThis.submitPublish = submitPublish; globalThis.fillEdit = fillEdit; globalThis.submitEdit = submitEdit;
 globalThis.fillUpdate = fillUpdate; globalThis.submitUpdate = submitUpdate; globalThis.rmApp = rmApp; globalThis.delShot = delShot;
-globalThis.submitEvent = submitEvent; globalThis.rmEvent = rmEvent;
+globalThis.submitEvent = submitEvent; globalThis.rmEvent = rmEvent; globalThis.saveContact = saveContact; globalThis.openContact = openContact;
 globalThis.toggleRole = toggleRole; globalThis.banUser = banUser; globalThis.maintenanceToggle = maintenanceToggle;
 globalThis.saveLogo = saveLogo; globalThis.exportLogo = exportLogo; globalThis.removeLogo = removeLogo;
 globalThis.delCommentGlobal = delCommentGlobal; globalThis.pickEmoji = pickEmoji; globalThis.pickColor = pickColor;
@@ -1020,6 +1041,6 @@ fireAll();
 render();
 }
 })();
-</script>je 
+</script>
 </body>
 </html>
